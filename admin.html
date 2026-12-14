@@ -18,6 +18,8 @@
   --onbright:#141414;
   /* chart series (validated for light and dark surfaces) */
   --series-cc:#4F8FF6; --series-am:#D9577A; --series-muted:#8A8A8A;
+  /* Dimension colours, validated for colour-blind separation in this order. */
+  --dim-1:#1F9D55; --dim-2:#4F8FF6; --dim-3:#B88A00; --dim-4:#7A5AF8; --dim-5:#D9577A;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -128,6 +130,21 @@ tr:last-child td{border-bottom:0}
 .state.sent{background:var(--s-green)} .state.failed{background:var(--s-pink)}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
 .err{font-size:12px;color:var(--text2);margin-top:4px;max-width:340px}
+.trtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.trtile{border-radius:14px;padding:14px}.trtile .l{font-size:12px;font-weight:700;color:var(--text2)}
+.trtile .v{font-size:24px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}.trtile .d{font-size:12.5px;color:var(--text2);margin-top:2px}
+.trgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-bottom:14px}
+.wrow{display:grid;grid-template-columns:150px 1fr 112px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px}
+.wrow .nm{display:flex;align-items:center;gap:8px;font-weight:600}.wrow .nm i{width:10px;height:10px;border-radius:3px;flex:none}
+.wtrack{position:relative;height:12px;background:var(--track,#F2F2F2);border-radius:99px;overflow:hidden}
+.wtrack .avail{position:absolute;left:0;top:0;bottom:0;background:var(--line);border-radius:99px}
+.wtrack .earn{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.wrow .pts{text-align:right;font-variant-numeric:tabular-nums;color:var(--text2);font-size:12.5px}
+.wrow .pts b{color:var(--text)}
+.analysis{margin:0;padding-left:18px}.analysis li{margin:7px 0;line-height:1.5}
+.stack .seg{transition:opacity .15s}.stack:hover .seg{opacity:.55}.stack .col:hover .seg{opacity:1}
+@media (max-width:760px){.trtiles{grid-template-columns:repeat(2,1fr)}.trgrid{grid-template-columns:1fr}.wrow{grid-template-columns:110px 1fr 104px}}
+.legend.sq i{width:10px!important;height:10px!important;border-radius:3px!important}
 .rv{background:var(--bg);border-radius:14px;padding:14px;margin-bottom:10px}
 .rv h4{margin:0 0 2px;font-size:14px}
 .rv .meta{font-size:12px;color:var(--text3);margin-bottom:8px}
@@ -179,6 +196,21 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
       <p class="sub" style="margin:0">These connections are set in Vercel under Settings, Environment Variables. Redeploy after adding them.</p>
       <div class="setup" id="setupList"></div>
     </div>
+
+    <h2 class="y">Team report</h2>
+    <div class="controls" style="background:var(--s-yellow)">
+      <div class="field" style="max-width:280px"><label for="trTeam">Team</label>
+        <select id="trTeam"><option value="all">All teams</option><option>Customer Care</option><option>Account Management</option></select></div>
+    </div>
+    <div class="trtiles" id="trTiles"></div>
+    <div class="trgrid">
+      <div class="card"><h3>Weights in use</h3><div class="cs" id="trWeightsSub"></div><div id="trWeights"></div>
+        <p class="note" style="margin-top:10px">Bars show how many of each weight's points the team earned in the latest month; the grey track is the weight itself. Change weights in Settings; they apply to every month.</p></div>
+      <div class="card chart"><h3>QA performance by month</h3><div class="cs">Combined QA %, by month, against the 95% target</div><div id="trTrend"></div></div>
+    </div>
+    <div class="card chart" style="margin-bottom:14px"><h3>Where the score comes from</h3><div class="cs">Points earned by each weighted dimension, by month (they add up to the Combined QA %)</div><div id="trStack"></div></div>
+    <div class="card chart" style="margin-bottom:14px"><h3>Each dimension by month</h3><div class="cs">Average score out of 5</div><div class="smalls" id="trDims"></div></div>
+    <div class="card"><h3>Analysis</h3><ul class="analysis" id="trAnalysis"></ul></div>
 
     <h2>Performance month on month</h2>
     <div class="controls">
@@ -295,6 +327,7 @@ function band(t){return t>=90?"A":t>=70?"B":t>=60?"C":"D";}
 function bandName(b){return {A:"A Exceptional",B:"B Adequate",C:"C Fair",D:"D Weak"}[b];}
 function total(s){var w=state.data&&state.data.weights?["accuracy","clarity","empathy","policy","effort"].map(function(k){return Number(state.data.weights[k])||0;}):[20,20,20,20,20];var sum=w.reduce(function(a,b){return a+b;},0)||1;return s.reduce(function(n,v,i){return n+v*w[i];},0)/sum*20;}
 function avg(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
 // CSS variables are not reliable inside SVG presentation attributes, so colour
 // values that use var() go through the style property instead.
@@ -393,6 +426,7 @@ async function loadData(){
   agents.forEach(function(a){fa.appendChild(el("option",{value:a[0]},a[0]+" ("+(a[1]==="Customer Care"?"CC":"AM")+")"));});
   if(cur&&agents.some(function(a){return a[0]===cur;}))fa.value=cur;
   fillMonthSelects();
+  renderTeamReport();
   renderCharts();
   await loadApprovals();
   fillReviewSelects();await loadReview();fillDisputeMonths();await loadDisputes();await loadSettings();
@@ -541,13 +575,169 @@ function renderCharts(){
       domain:[1,5],ticks:[1,2,3,4,5],fmt:function(v){return v.toFixed(2);},fmtTick:function(v){return String(v);},aria:d+" by month"});
   });
 }
+/* ---------------- team report ---------------- */
+var DIM_KEYS=["accuracy","clarity","empathy","policy","effort"];
+var DIM_COLOR=["var(--dim-1)","var(--dim-2)","var(--dim-3)","var(--dim-4)","var(--dim-5)"];
+function weightShares(){
+  var w=state.data&&state.data.weights?DIM_KEYS.map(function(k){return Number(state.data.weights[k])||0;}):[20,20,20,20,20];
+  var sum=w.reduce(function(a,b){return a+b;},0)||1;
+  return {raw:w,share:w.map(function(x){return x/sum*100;})};
+}
+function teamMonths(){
+  var team=$("trTeam").value;
+  return monthsFor(function(t){return team==="all"||t.pipeline===team;});
+}
+function monthStats(m,ws){
+  var ts=m.tickets;if(!ts.length)return null;
+  var dims=DIMS.map(function(_,i){return avg(ts.map(function(t){return t.s[i];}));});
+  var earned=dims.map(function(a,i){return ws.share[i]*a/5;});
+  var combined=earned.reduce(function(a,b){return a+b;},0);
+  var checked=ts.filter(function(t){return t.notes;});
+  return {dims:dims,earned:earned,lost:earned.map(function(e,i){return ws.share[i]-e;}),combined:combined,n:ts.length,
+    notes:checked.length?checked.filter(function(t){return t.notes.status==="Complete";}).length/checked.length*100:null};
+}
+function stackChart(host,opt){
+  host.textContent="";
+  var lg=el("div",{class:"legend sq"});
+  DIMS.forEach(function(d,i){var sp=el("span");var k=el("i");k.style.background=DIM_COLOR[i];sp.appendChild(k);sp.appendChild(document.createTextNode(d+" ("+Math.round(opt.ws.share[i])+")"));lg.appendChild(sp);});
+  host.appendChild(lg);
+  var plot=el("div",{class:"plot"});host.appendChild(plot);
+  var W=Math.max(300,host.clientWidth||600),H=260,m={l:36,r:70,t:16,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  var y=function(v){return m.t+ih*(1-v/100);};
+  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Points earned by each dimension, by month",class:"stack"});
+  [0,25,50,75,100].forEach(function(v){
+    svg.appendChild(svgEl("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1}));
+    var t=svgEl("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end",class:"num"});t.textContent=v;svg.appendChild(t);
+  });
+  svg.appendChild(svgEl("line",{x1:m.l,x2:W-m.r,y1:y(95),y2:y(95),stroke:"var(--text3)","stroke-width":1,"stroke-dasharray":"4 3"}));
+  var tg=svgEl("text",{x:W-m.r+6,y:y(95)+4});tg.textContent="Target 95";svg.appendChild(tg);
+  var n=opt.months.length,slot=iw/Math.max(n,1),bw=Math.min(64,slot*0.5);
+  var tip=el("div",{class:"tip"});tip.hidden=true;
+  opt.months.forEach(function(mo,j){
+    var cx=m.l+slot*(j+0.5),st=opt.stats[j];
+    var lab=svgEl("text",{x:cx,y:H-6,"text-anchor":"middle"});lab.textContent=opt.labels[j];svg.appendChild(lab);
+    if(!st)return;
+    var g=svgEl("g",{class:"col",tabindex:0,"aria-label":opt.full[j]+" "+st.combined.toFixed(1)+" points"});
+    var base=0;
+    st.earned.forEach(function(v,i){
+      var y0=y(base),y1=y(base+v),h=Math.max(0,y0-y1-2);
+      g.appendChild(svgEl("rect",{class:"seg",x:cx-bw/2,y:y1,width:bw,height:h,fill:DIM_COLOR[i],rx:i===4?4:0}));
+      base+=v;
+    });
+    var tot=svgEl("text",{x:cx,y:y(base)-6,"text-anchor":"middle",class:"num","font-weight":"700"});tot.textContent=st.combined.toFixed(1)+"%";g.appendChild(tot);
+    g.appendChild(svgEl("rect",{x:cx-slot/2,y:m.t,width:slot,height:ih,fill:"transparent"}));
+    function show(px){
+      tip.textContent="";tip.appendChild(el("div",{class:"tm"},opt.full[j]+" · "+st.combined.toFixed(1)+"%"));
+      DIMS.forEach(function(d,i){var r=el("div",{class:"row"});var sp=el("span");var k=el("i");k.style.background=DIM_COLOR[i];sp.appendChild(k);sp.appendChild(document.createTextNode(d));
+        r.appendChild(sp);r.appendChild(el("b",null,st.earned[i].toFixed(1)+" of "+opt.ws.share[i].toFixed(0)));tip.appendChild(r);});
+      tip.hidden=false;var left=px+14;if(left+220>plot.clientWidth)left=Math.max(0,px-230);tip.style.left=left+"px";tip.style.top="8px";
+    }
+    g.addEventListener("pointermove",function(ev){show(ev.clientX-svg.getBoundingClientRect().left);});
+    g.addEventListener("pointerleave",function(){tip.hidden=true;});
+    g.addEventListener("focus",function(){show(cx*plot.clientWidth/W);});g.addEventListener("blur",function(){tip.hidden=true;});
+    svg.appendChild(g);
+  });
+  plot.appendChild(svg);plot.appendChild(tip);
+  var det=el("details",{class:"tbl"});det.appendChild(el("summary",null,"View as table"));
+  var tbl=el("table");var hr=el("tr");["Month"].concat(DIMS).concat(["Combined"]).forEach(function(h){hr.appendChild(el("th",null,h));});
+  var th=el("thead");th.appendChild(hr);tbl.appendChild(th);var tb=el("tbody");
+  opt.months.forEach(function(mo,j){var st=opt.stats[j];if(!st)return;var tr=el("tr");tr.appendChild(el("td",null,opt.full[j]));
+    st.earned.forEach(function(v,i){tr.appendChild(el("td",{class:"num"},v.toFixed(1)+" / "+opt.ws.share[i].toFixed(0)));});
+    tr.appendChild(el("td",{class:"num"},st.combined.toFixed(1)+"%"));tb.appendChild(tr);});
+  tbl.appendChild(tb);det.appendChild(tbl);host.appendChild(det);
+}
+function signed(v,d){return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(d==null?1:d);}
+function renderTeamReport(){
+  if(!state.cycles.length||!$("trTiles"))return;
+  var ws=weightShares(),months=teamMonths(),team=$("trTeam").value;
+  var labels=months.map(function(mm){return shortMonth(mm.label);}),full=months.map(function(mm){return mm.label;});
+  var stats=months.map(function(mm){return monthStats(mm,ws);});
+  var li=-1;for(var i=stats.length-1;i>=0;i--)if(stats[i]){li=i;break;}
+  if(li<0){$("trTiles").textContent="";$("trAnalysis").textContent="";return;}
+  var L=stats[li],P=null,pi=-1;for(i=li-1;i>=0;i--)if(stats[i]){P=stats[i];pi=i;break;}
+  // tiles
+  var best=0,worst=0;L.dims.forEach(function(v,i){if(v>L.dims[best])best=i;if(v<L.dims[worst])worst=i;});
+  var b=band(L.combined);
+  var tiles=[
+    ["Combined QA, "+full[li],L.combined.toFixed(1)+"%",P?signed(L.combined-P.combined)+" pts vs "+full[pi]:"First month","var(--s-blue)"],
+    ["Band",{A:"A Exceptional",B:"B Adequate",C:"C Fair",D:"D Weak"}[b],(95-L.combined>0?(95-L.combined).toFixed(1)+" pts to the 95% target":"Target met"),"var(--s-yellow)"],
+    ["Strongest dimension",DIMS[best],L.dims[best].toFixed(2)+" / 5","var(--s-green)"],
+    ["Weakest dimension",DIMS[worst],L.dims[worst].toFixed(2)+" / 5","var(--s-pink)"]];
+  var th=$("trTiles");th.textContent="";
+  tiles.forEach(function(t){var d=el("div",{class:"trtile"});d.style.background=t[3];d.appendChild(el("div",{class:"l"},t[0]));
+    var v=el("div",{class:"v"},t[1]);if(t[1].length>10)v.style.fontSize="17px";d.appendChild(v);d.appendChild(el("div",{class:"d"},t[2]));th.appendChild(d);});
+  // weights in use
+  var equal=ws.raw.every(function(x){return x===ws.raw[0];});
+  $("trWeightsSub").textContent=(equal?"Equal weights":"Custom weights")+" · points earned in "+full[li];
+  var wb=$("trWeights");wb.textContent="";
+  var maxShare=Math.max.apply(null,ws.share)||1;
+  DIMS.forEach(function(d,i){
+    var r=el("div",{class:"wrow"});
+    var nm=el("div",{class:"nm"});var k=el("i");k.style.background=DIM_COLOR[i];nm.appendChild(k);nm.appendChild(document.createTextNode(d.replace(" & "," & ")));r.appendChild(nm);
+    var tr=el("div",{class:"wtrack"});tr.title=DIMS[i]+": "+L.earned[i].toFixed(1)+" of "+ws.share[i].toFixed(0)+" points";
+    var av=el("div",{class:"avail"});av.style.width=(ws.share[i]/maxShare*100)+"%";tr.appendChild(av);
+    var er=el("div",{class:"earn"});er.style.width=(L.earned[i]/maxShare*100)+"%";er.style.background=DIM_COLOR[i];tr.appendChild(er);r.appendChild(tr);
+    var p=el("div",{class:"pts"});p.innerHTML="<b>"+L.earned[i].toFixed(1)+"</b> of "+ws.share[i].toFixed(0)+" pts";r.appendChild(p);
+    wb.appendChild(r);
+  });
+  // trend
+  var tSeries=[];
+  if(team==="all"){
+    tSeries.push({name:"All teams",short:"All",color:"var(--text)",values:stats.map(function(st){return st?st.combined:null;})});
+    Object.keys(state.roster).forEach(function(tm){
+      var ms=monthsFor(function(t){return t.pipeline===tm;});
+      tSeries.push({name:tm,short:tm==="Customer Care"?"CC":"AM",color:TEAM_COLOR[tm],values:ms.map(function(mm){var st=monthStats(mm,ws);return st?st.combined:null;})});
+    });
+  }else tSeries.push({name:team,short:team==="Customer Care"?"CC":"AM",color:TEAM_COLOR[team],values:stats.map(function(st){return st?st.combined:null;})});
+  var all=[];tSeries.forEach(function(x){all=all.concat(x.values);});var dom=pctDomain(all);
+  lineChart($("trTrend"),{labels:labels,fullLabels:full,series:tSeries,domain:dom.domain,ticks:dom.ticks,target:95,
+    fmt:function(v){return v.toFixed(1)+"%";},fmtTick:function(v){return v+"%";},aria:"Combined QA % by month"});
+  // stacked contributions
+  stackChart($("trStack"),{months:months,stats:stats,labels:labels,full:full,ws:ws});
+  // dimension small multiples
+  var host=$("trDims");host.textContent="";
+  var slots=DIMS.map(function(d){var box=el("div",{class:"mini"});box.appendChild(el("h4",null,d+" · weight "+ws.share[DIMS.indexOf(d)].toFixed(0)));var c=el("div");box.appendChild(c);host.appendChild(box);return c;});
+  DIMS.forEach(function(d,i){
+    lineChart(slots[i],{small:true,height:130,labels:labels,fullLabels:full,
+      series:[{name:d,short:"",color:DIM_COLOR[i],values:stats.map(function(st){return st?st.dims[i]:null;})}],
+      domain:[1,5],ticks:[1,2,3,4,5],fmt:function(v){return v.toFixed(2);},fmtTick:function(v){return String(v);},aria:d+" by month"});
+  });
+  // analysis
+  var out=[],scope=team==="all"?"The team":team;
+  out.push(scope+" scored <b>"+L.combined.toFixed(1)+"%</b> in "+full[li]+" ("+{A:"A Exceptional",B:"B Adequate",C:"C Fair",D:"D Weak"}[b]+")"+
+    (P?", "+(L.combined>=P.combined?"up ":"down ")+"<b>"+Math.abs(L.combined-P.combined).toFixed(1)+" points</b> from "+P.combined.toFixed(1)+"% in "+full[pi]:"")+
+    ". "+(L.combined<95?"It is "+(95-L.combined).toFixed(1)+" points short of the 95% target.":"That meets the 95% target."));
+  var lostOrder=L.lost.map(function(v,i){return i;}).sort(function(a,c){return L.lost[c]-L.lost[a];});
+  out.push("Most points are lost on <b>"+DIMS[lostOrder[0]]+"</b>: "+L.lost[lostOrder[0]].toFixed(1)+" of its "+ws.share[lostOrder[0]].toFixed(0)+" points (average "+L.dims[lostOrder[0]].toFixed(2)+" / 5), then "+DIMS[lostOrder[1]]+" ("+L.lost[lostOrder[1]].toFixed(1)+" points). Coaching there moves the combined score most.");
+  if(P){
+    var ch=L.dims.map(function(v,i){return v-P.dims[i];});
+    var up=0,dn=0;ch.forEach(function(v,i){if(v>ch[up])up=i;if(v<ch[dn])dn=i;});
+    out.push("Since "+full[pi]+": <b>"+DIMS[up]+"</b> moved most ("+signed(ch[up],2)+" on a 5-point scale)"+(ch[dn]<0?", while <b>"+DIMS[dn]+"</b> slipped ("+signed(ch[dn],2)+").":", and no dimension went down."));
+  }
+  if(team==="all"){
+    var tl=tSeries.slice(1).map(function(x){return x.name+" "+(x.values[li]==null?"no data":x.values[li].toFixed(1)+"%");});
+    if(tl.length===2)out.push("By team in "+full[li]+": "+tl.join(", ")+".");
+  }
+  var mL=months[li].tickets,mP=pi>=0?months[pi].tickets:[];
+  var agentPct=function(ts){var o={};ts.forEach(function(t){(o[t.agent]=o[t.agent]||[]).push(total(t.s));});Object.keys(o).forEach(function(k){o[k]=avg(o[k]);});return o;};
+  var aL=agentPct(mL),aP=agentPct(mP),bands={A:0,B:0,C:0,D:0};
+  Object.keys(aL).forEach(function(k){bands[band(aL[k])]++;});
+  out.push("Agents by band in "+full[li]+": A "+bands.A+", B "+bands.B+", C "+bands.C+", D "+bands.D+".");
+  var moves=Object.keys(aL).filter(function(k){return aP[k]!=null;}).map(function(k){return [k,aL[k]-aP[k]];}).sort(function(a,c){return c[1]-a[1];});
+  if(moves.length>1)out.push("Most improved: <b>"+esc(moves[0][0])+"</b> ("+signed(moves[0][1])+" pts). "+(moves[moves.length-1][1]<0?"Biggest drop: <b>"+esc(moves[moves.length-1][0])+"</b> ("+signed(moves[moves.length-1][1])+" pts).":"Nobody dropped."));
+  if(L.notes!=null)out.push("HubSpot notes were complete on <b>"+L.notes.toFixed(0)+"%</b> of scored tickets"+(P&&P.notes!=null?" ("+signed(L.notes-P.notes,0)+" pts vs "+full[pi]+")":"")+", against a 100% target. Notes don't change scores.");
+  if(state.cycles.some(function(c){return c.month<"2026-11";})&&state.cycles.some(function(c){return c.month>="2026-11";}))
+    out.push("<span style=\"color:var(--text2)\">Method note: response time stopped counting toward Policy & Process from November 2026. September and October were scored with it, so part of November's Policy rise comes from that rule change rather than behaviour.</span>");
+  $("trAnalysis").innerHTML=out.map(function(x){return "<li>"+x+"</li>";}).join("");
+}
+$("trTeam").addEventListener("change",renderTeamReport);
 $("fAgent").addEventListener("change",renderCharts);
 $("fTeam").addEventListener("change",function(){
   var team=$("fTeam").value;
   if(team!=="all"&&state.roster[team]&&state.roster[team].indexOf($("fAgent").value)<0)$("fAgent").value=state.roster[team][0];
   renderCharts();
 });
-var resizeTimer;window.addEventListener("resize",function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(renderCharts,150);});
+var resizeTimer;window.addEventListener("resize",function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){renderCharts();renderTeamReport();},150);});
 
 /* ---------------- months ---------------- */
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
