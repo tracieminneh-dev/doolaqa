@@ -170,6 +170,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
       <div class="sub" id="who">Month on month performance, new QA cycles and approvals</div>
     </div>
     <div class="topbtns">
+      <button class="btn" id="trOpen" type="button" hidden>Team report</button>
       <a class="btn ghost" href="/">Dashboard</a>
       <button class="btn ghost" id="signOut" type="button" hidden>Sign out</button>
     </div>
@@ -197,11 +198,15 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
       <div class="setup" id="setupList"></div>
     </div>
 
-    <h2 class="y">Team report</h2>
+    <section id="trSection" hidden>
+    <h2 class="y" id="team-report">Team report</h2>
     <div class="controls" style="background:var(--s-yellow)">
       <div class="field" style="max-width:280px"><label for="trTeam">Team</label>
         <select id="trTeam"><option value="all">All teams</option><option>Customer Care</option><option>Account Management</option></select></div>
+      <button class="btn blue" id="trSend" type="button">Send to #operations-managers</button>
+      <button class="btn ghost" id="trClose" type="button">Hide report</button>
     </div>
+    <div class="msg" id="trMsg" hidden style="margin-bottom:12px"></div>
     <div class="trtiles" id="trTiles"></div>
     <div class="trgrid">
       <div class="card"><h3>Weights in use</h3><div class="cs" id="trWeightsSub"></div><div id="trWeights"></div>
@@ -211,6 +216,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
     <div class="card chart" style="margin-bottom:14px"><h3>Where the score comes from</h3><div class="cs">Points earned by each weighted dimension, by month (they add up to the Combined QA %)</div><div id="trStack"></div></div>
     <div class="card chart" style="margin-bottom:14px"><h3>Each dimension by month</h3><div class="cs">Average score out of 5</div><div class="smalls" id="trDims"></div></div>
     <div class="card"><h3>Analysis</h3><ul class="analysis" id="trAnalysis"></ul></div>
+    </section>
 
     <h2>Performance month on month</h2>
     <div class="controls">
@@ -388,10 +394,11 @@ async function init(){
     showLogin(s.setup&&s.setup.login===false?notSet:null);
     return;
   }
-  show("loginView",false);show("adminView",true);show("signOut",true);
+  show("loginView",false);show("adminView",true);show("signOut",true);show("trOpen",true);
   $("who").textContent="Signed in as "+s.email;
   renderSetup(s.setup);
   await loadData();
+  if(location.hash==="#team-report")openTeamReport();
   await refreshRun(true);
 }
 
@@ -648,7 +655,7 @@ function stackChart(host,opt){
 }
 function signed(v,d){return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(d==null?1:d);}
 function renderTeamReport(){
-  if(!state.cycles.length||!$("trTiles"))return;
+  if(!state.cycles.length||!$("trTiles")||$("trSection").hidden)return;
   var ws=weightShares(),months=teamMonths(),team=$("trTeam").value;
   var labels=months.map(function(mm){return shortMonth(mm.label);}),full=months.map(function(mm){return mm.label;});
   var stats=months.map(function(mm){return monthStats(mm,ws);});
@@ -731,6 +738,23 @@ function renderTeamReport(){
   $("trAnalysis").innerHTML=out.map(function(x){return "<li>"+x+"</li>";}).join("");
 }
 $("trTeam").addEventListener("change",renderTeamReport);
+function openTeamReport(){
+  show("trSection",true);$("trOpen").textContent="Team report";
+  renderTeamReport();$("trSection").scrollIntoView({behavior:"smooth",block:"start"});
+  if(location.hash!=="#team-report")history.replaceState(null,"","#team-report");
+}
+$("trOpen").addEventListener("click",openTeamReport);
+window.addEventListener("hashchange",function(){if(location.hash==="#team-report"&&!$("adminView").hidden)openTeamReport();});
+$("trClose").addEventListener("click",function(){show("trSection",false);show("trMsg",false);history.replaceState(null,"",location.pathname);window.scrollTo({top:0,behavior:"smooth"});});
+$("trSend").addEventListener("click",async function(){
+  var team=$("trTeam").value,label=team==="all"?"all teams":team;
+  if(!confirm("Post the Team report for "+label+" to #operations-managers in Slack?"))return;
+  var b=$("trSend");b.disabled=true;b.textContent="Sending…";
+  try{await api("/api/admin/approvals",{method:"POST",body:{action:"team_report",team:team}});
+    showMsg("trMsg","Posted the Team report for "+label+" to #operations-managers.",true);}
+  catch(e){showMsg("trMsg","Not sent: "+e.message);}
+  finally{b.disabled=false;b.textContent="Send to #operations-managers";}
+});
 $("fAgent").addEventListener("change",renderCharts);
 $("fTeam").addEventListener("change",function(){
   var team=$("fTeam").value;

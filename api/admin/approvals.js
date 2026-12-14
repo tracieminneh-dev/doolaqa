@@ -4,6 +4,9 @@ import { requireAdmin } from "../../lib/auth.js";
 import { getApprovals, approveAgent, unapproveAgent, sendReport, approveAll, sendAll } from "../../lib/approvals.js";
 import { isMonth } from "../../lib/cycles.js";
 import { json, route, readJsonBody, HttpError } from "../../lib/http.js";
+import { teamReport, teamReportText } from "../../lib/teamreport.js";
+import { postToChannel } from "../../lib/slack.js";
+import { config as env } from "../../lib/env.js";
 
 export const config = { maxDuration: 300 };
 
@@ -16,8 +19,15 @@ export const GET = route(async (request) => {
 
 export const POST = route(async (request) => {
   const admin = requireAdmin(request);
-  const { month, agent, action = "approve", resend } = await readJsonBody(request);
+  const { month, agent, action = "approve", resend, team } = await readJsonBody(request);
   const origin = new URL(request.url).origin;
+  if (action === "team_report") {
+    // The Team report covers every published month, so it needs no month.
+    const scope = ["all", "Customer Care", "Account Management"].includes(team) ? team : "all";
+    const text = teamReportText(await teamReport(scope), origin + "/admin#team-report");
+    const sent = await postToChannel({ channel: env.teamReportChannel(), text });
+    return json({ sent: true, channel: sent.channel, ts: sent.ts, by: admin.email });
+  }
   if (!isMonth(month)) throw new HttpError(400, "Pick a month.");
   let result;
   if (action === "approve") result = await approveAgent({ month, agentName: agent, admin });
