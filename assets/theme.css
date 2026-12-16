@@ -1,0 +1,52 @@
+/* CS QA yellow-and-white theme. Loaded after each page's own styles, so it
+   recolours the interface (backgrounds, cards, tiles, buttons, section
+   markers, alerts, side panel) in doola yellow and white. Chart data colours
+   (bands, dimensions, teams) are left as they are so the charts stay readable. */
+:root{
+  --s-blue:#FEF4CC !important; --s-green:#FFF9E0 !important; --s-pink:#FEF4CC !important; --s-yellow:#FEF4CC !important;
+  --bg:#FFFFFF !important; --surface:#FFFDF5 !important; --card:#FFFFFF !important;
+  --line:#F1E6BE !important; --chip:#FEF4CC !important;
+}
+body{background:#FFFFFF !important}
+
+/* top brand bar, footer rule and side panel stripe: solid yellow */
+.brandbar{background:#F9C800 !important}
+footer::before{background:#F9C800 !important}
+.qa-side .qa-stripe i,.stripe i{background:#F9C800 !important}
+
+/* section markers */
+h2::before,h2.g::before,h2.y::before,h2.p::before,h2.b::before{background:#F9C800 !important}
+
+/* cards and panels: white with a warm yellow edge */
+.card,.t,.tile.white{background:#FFFFFF !important;border:1px solid #F1E6BE !important}
+.controls{background:#FEF4CC !important}
+
+/* dashboard headline tiles: alternate solid yellow and white */
+.kpi.k1,.kpi.k3{background:#F9C800 !important}
+.kpi.k2,.kpi.k4{background:#FFFFFF !important;border:2px solid #F9C800 !important}
+
+/* tiles on admin, team report, scanner and agent report: light yellow */
+.trtile,.tiles .tile{background:#FEF4CC !important}
+.trtiles .trtile:nth-child(even),.tiles .tile:nth-child(even){background:#FFFFFF !important;border:2px solid #F9C800 !important}
+
+/* alerts and coaching cards */
+.alert,.alert.red{background:#FEF4CC !important;border-left-color:#F9C800 !important}
+.imp{border-left-color:#F9C800 !important}
+.ticket{border-top-color:#F9C800 !important}
+
+/* buttons: yellow with dark text */
+.btn,.btn.blue,.btn.green,.btn:not(.ghost){background:#F9C800 !important;color:#141414 !important}
+.btn.ghost{background:#FFFFFF !important;color:#141414 !important;border:1px solid #F1E6BE !important}
+.adminbtn{background:#FFFFFF !important;border-color:#F1E6BE !important}
+.adminbtn:hover{background:#FEF4CC !important}
+
+/* side panel: every item in yellow */
+.qa-nav a{--qa-color:#F9C800 !important;--qa-tint:#FEF4CC !important}
+.qa-nav a.on{background:#FEF4CC !important}
+.qa-nav a.on .qa-ico{color:#141414 !important}
+.qa-brand .qa-mark{background:#F9C800 !important}
+.qa-nav a:hover,.qa-toggle{background:#FFFBEA !important}
+
+/* links and focus rings */
+a.tk{border-bottom-color:#F9C800 !important}
+a.tk:hover{background:#FEF4CC !important}

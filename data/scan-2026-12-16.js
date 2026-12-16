@@ -1,8 +1,8 @@
 // Ticket scanner run: open Customer Care and Account Management tickets whose status
 // doesn't match the conversation. No customer names; reasons are paraphrased.
 export default {
- "scannedAt": "2026-12-16T06:15:05.386Z",
- "checked": 484,
+ "scannedAt": "2026-12-16T06:31:46.473Z",
+ "checked": 471,
  "pipelines": [
   "Customer Care",
   "Account Management"
@@ -631,138 +631,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-15",
    "reason": "The agent said on 14 Dec the Florida registration was filed on 4 Dec and doola is waiting on the state to approve it; nothing is pending from the customer."
-  },
-  {
-   "id": "52478409274",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The customer asked for specifics on 15 Dec and the agent replied that the state controls timing and doola will update once there is news; nothing is pending from the customer."
-  },
-  {
-   "id": "52481135506",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52447487043",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52475762332",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52436847884",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52417590928",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52448726042",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52440241809",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-10",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52432739881",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52441635129",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "52434933383",
-   "pipeline": "Customer Care",
-   "ownerId": "95808798",
-   "agent": "Tracie M",
-   "current": "Waiting on us",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-13",
-   "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
   }
  ]
 };
