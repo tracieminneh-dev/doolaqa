@@ -92,11 +92,11 @@ function render(){
   var items=scan.items||[],status=items.filter(function(x){return x.section==="status";}),close=items.filter(function(x){return x.section==="close";});
   document.getElementById("meta").textContent="Open HubSpot tickets whose status doesn't match the conversation. Last scan: "+fmt(scan.scannedAt)+", "+scan.checked+" open tickets read.";
   var agents={};status.forEach(function(x){agents[x.agent]=(agents[x.agent]||0)+1;});
-  var toClose=items.filter(function(x){return x.correct==="Closed";}).length;
+  var toInternal=status.filter(function(x){return x.correct==="Waiting on Internal Team";}).length;
   var h='<div class="tiles">'+
     '<div class="tile" style="background:var(--s-blue)"><div class="l">Open tickets read</div><div class="v">'+scan.checked+'</div><div class="d">Customer Care and Account Management</div></div>'+
     '<div class="tile" style="background:var(--s-pink)"><div class="l">Wrong status</div><div class="v">'+status.length+'</div><div class="d">across '+Object.keys(agents).length+' agents</div></div>'+
-    '<div class="tile" style="background:var(--s-yellow)"><div class="l">Should be closed</div><div class="v">'+toClose+'</div><div class="d">conversation finished</div></div>'+
+    '<div class="tile" style="background:var(--s-yellow)"><div class="l">Should be Waiting on Internal Team</div><div class="v">'+toInternal+'</div><div class="d">waiting on another doola team</div></div>'+
     '<div class="tile" style="background:var(--s-green)"><div class="l">doola Customer Support to close</div><div class="v">'+close.length+'</div><div class="d">see the section at the bottom</div></div>'+
     '</div>';
   // flags by agent, stacked by the correct status
@@ -111,10 +111,10 @@ function render(){
   h+='<h2 style="--c:var(--pink)">Tickets with the wrong status</h2>'+
     '<div class="controls"><div class="field"><label for="fA">Agent</label><select id="fA"><option value="">All agents</option>'+names.slice().sort().map(function(n){return '<option>'+esc(n)+'</option>';}).join("")+'</select></div>'+
     '<div class="field"><label for="fP">Pipeline</label><select id="fP"><option value="">Both pipelines</option>'+pipes.map(function(p){return '<option>'+esc(p)+'</option>';}).join("")+'</select></div>'+
-    '<div class="field"><label for="fC">Correct status</label><select id="fC"><option value="">Any</option>'+ORDER.map(function(s){return '<option>'+esc(s)+'</option>';}).join("")+'</select></div>'+
+    '<div class="field"><label for="fC">Correct status</label><select id="fC"><option value="">Any</option>'+ORDER.filter(function(o){return o!=="Closed";}).map(function(s){return '<option>'+esc(s)+'</option>';}).join("")+'</select></div>'+
     '<button class="btn ghost" id="csv" type="button">Export CSV</button></div>'+
     '<div class="card"><div class="tblwrap"><table><thead><tr><th>Agent</th><th>Ticket</th><th>Pipeline</th><th>Current status</th><th></th><th>Correct status</th><th>Why</th><th>Last activity</th></tr></thead><tbody id="rows"></tbody></table></div></div>'+
-    '<p class="note">Statuses in HubSpot are not changed by this page. Open a ticket to fix its status. Medium confidence flags are worth a quick check first.</p>';
+    '<p class="note">Statuses in HubSpot are not changed by this page. Open a ticket to fix its status. Medium confidence flags are worth a quick check first. A ticket whose last doola message is a check-in such as \"may I help you with any other concern?\" is fine on Waiting on customer and is not flagged. Only the doola Customer Support queue gets \"should be closed\" flags (below).</p>';
   // doola Customer Support close list
   h+='<h2 style="--c:var(--green)">doola Customer Support: tickets to close</h2>'+
     '<p class="sub" style="margin:-4px 0 12px">Tickets owned by the doola Customer Support queue where the conversation looks finished. Desired status: Closed.</p>'+

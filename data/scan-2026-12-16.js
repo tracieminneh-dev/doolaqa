@@ -1,73 +1,13 @@
 // Ticket scanner run: open Customer Care and Account Management tickets whose status
 // doesn't match the conversation. No customer names; reasons are paraphrased.
 export default {
- "scannedAt": "2026-12-16T06:04:17.306Z",
+ "scannedAt": "2026-12-16T06:15:05.386Z",
  "checked": 484,
  "pipelines": [
   "Customer Care",
   "Account Management"
  ],
  "items": [
-  {
-   "id": "52991211271",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-16",
-   "reason": "doola gave a complete answer on 16 Dec with no question for the customer."
-  },
-  {
-   "id": "52986267030",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-16",
-   "reason": "doola confirmed the request status and the customer replied thanks on 16 Dec; conversation is finished."
-  },
-  {
-   "id": "52996627304",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "doola gave a full answer on 15 Dec; the closing line is only an optional offer."
-  },
-  {
-   "id": "52974834308",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "doola answered the filing question on 15 Dec; nothing is pending from the customer."
-  },
-  {
-   "id": "52955467796",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "doola sent the invoice details on 15 Dec, which fully answers the request."
-  },
   {
    "id": "52862650275",
    "pipeline": "Customer Care",
@@ -81,162 +21,6 @@ export default {
    "reason": "doola confirmed the customer understanding on 15 Dec; no open question."
   },
   {
-   "id": "52862188332",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Customer confirmed the LLC type and doola gave the final answer on 15 Dec."
-  },
-  {
-   "id": "52893346426",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "doola gave password-set steps on 15 Dec; no information requested from the customer."
-  },
-  {
-   "id": "52884474129",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "doola answered the banking question on 15 Dec with no pending request."
-  },
-  {
-   "id": "52877659060",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "doola answered the card shipping question on 15 Dec; nothing pending."
-  },
-  {
-   "id": "52874551087",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "doola referred the customer to the sales tax partner on 14 Dec; request fully handled."
-  },
-  {
-   "id": "52806860102",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "doola answered the address format question on 14 Dec; the closing line is an optional offer."
-  },
-  {
-   "id": "52798386010",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "Customer asked to stop marketing emails and doola explained how to unsubscribe on 14 Dec."
-  },
-  {
-   "id": "52725459850",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "doola answered the address question on 14 Dec; nothing pending."
-  },
-  {
-   "id": "52669463653",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "doola answered both customer questions on 14 Dec; no request outstanding."
-  },
-  {
-   "id": "52693873828",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "doola listed the 2026 requirements on 14 Dec, answering the question."
-  },
-  {
-   "id": "52694030508",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "doola gave the full guidance on 14 Dec; the closing line is an optional offer."
-  },
-  {
-   "id": "52688447662",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-13",
-   "reason": "doola answered on 13 Dec that the application is not ready until formation completes."
-  },
-  {
-   "id": "52681727536",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "doola answered the payment setup question on 14 Dec; the closing line is an optional offer."
-  },
-  {
    "id": "52695727284",
    "pipeline": "Customer Care",
    "ownerId": "89330581",
@@ -247,30 +31,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-15",
    "reason": "Customer only replied that they are already a customer to a marketing email and doola acknowledged."
-  },
-  {
-   "id": "52439305003",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "doola explained on 13 Dec that the customer must send the document to the bank; no pending action for doola."
-  },
-  {
-   "id": "52442415983",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "Customer confirmed they need no filing this year and doola acknowledged on 14 Dec."
   },
   {
    "id": "52468772473",
@@ -357,30 +117,6 @@ export default {
    "reason": "The agent replied on 15 Dec saying the filing team was asked to check the state fee and cancellation eligibility and she would update the customer; nothing is pending from the customer."
   },
   {
-   "id": "52961661802",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent confirmed on 15 Dec the plan was already canceled and the email can be ignored; the question is answered and nothing is pending."
-  },
-  {
-   "id": "52961967011",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The sender said the email reached the wrong person and asked doola to stop; the agent signed off on 15 Dec and nothing more is expected."
-  },
-  {
    "id": "52909879839",
    "pipeline": "Customer Care",
    "ownerId": "1541663346",
@@ -415,102 +151,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
    "reason": "The agent said on 15 Dec the dissolution was filed and the tax team will handle the short-year return once the certificate arrives; the customer has nothing outstanding."
-  },
-  {
-   "id": "52924555106",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent explained the order of dissolution, final returns and EIN closure on 15 Dec, which answers the question; no customer input is requested."
-  },
-  {
-   "id": "52918825107",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The customer thanked the agent on 15 Dec after the questions were answered and the agent closed out the conversation."
-  },
-  {
-   "id": "52876268409",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent confirmed the company is in good standing and the email can be ignored on 15 Dec; nothing is pending."
-  },
-  {
-   "id": "52669132900",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-13",
-   "reason": "The customer confirmed payment and the active plan, and the agent answered the final registered agent question on 12 Dec."
-  },
-  {
-   "id": "52715947096",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-13",
-   "reason": "The agent answered on 12 Dec that the ITIN email can be ignored; no question or request remains."
-  },
-  {
-   "id": "52667120955",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-13",
-   "reason": "The agent answered on 12 Dec that the ITIN email can be ignored; no customer action is needed."
-  },
-  {
-   "id": "52667738807",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "After checking with the registered agent, the agent sent the requested mail on 15 Dec and the request is complete."
-  },
-  {
-   "id": "52673358458",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-12",
-   "reason": "The agent gave a final answer on 12 Dec that doola does not handle this conversion and asked nothing of the customer."
   },
   {
    "id": "52693081688",
@@ -549,18 +189,6 @@ export default {
    "reason": "The agent said the team is processing the data erasure request and she will follow up when complete; no customer input is needed."
   },
   {
-   "id": "52685491760",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent confirmed on 15 Dec that the requested California filing access was granted; the request is complete."
-  },
-  {
    "id": "52675983746",
    "pipeline": "Customer Care",
    "ownerId": "1541663346",
@@ -597,30 +225,6 @@ export default {
    "reason": "The customer paid and the agent replied on 15 Dec that the team is moving forward with the order; nothing is requested from the customer."
   },
   {
-   "id": "52439322218",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent confirmed on 11 Dec that both subscriptions were scheduled to cancel; the request is complete and nothing is pending."
-  },
-  {
-   "id": "52435922958",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent gave the phone number provider recommendation on 11 Dec, which fully answers the question; no reply since."
-  },
-  {
    "id": "52791022386",
    "pipeline": "Customer Care",
    "ownerId": "1541663346",
@@ -631,18 +235,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
    "reason": "The agent answered all questions after checking with the filing team, the SS-4 was faxed on 11 Dec and the EIN is pending with the IRS, so no customer action is outstanding."
-  },
-  {
-   "id": "52433368855",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-12",
-   "reason": "The agent answered the customer's latest address question on 12 Dec and nothing is outstanding; the subscription is already set to cancel."
   },
   {
    "id": "52898110104",
@@ -693,126 +285,6 @@ export default {
    "reason": "The customer sent the signed forms and the agent replied on 14 Dec that they were forwarded to the team for review; the next step is internal."
   },
   {
-   "id": "52430403342",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent reviewed the signed document, confirmed it was fine and gave a final answer on 11 Dec; nothing is pending from either side."
-  },
-  {
-   "id": "52416675681",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent relayed the filing team's answer and directed the customer to the state on 10 Dec; the question is answered with no follow-up."
-  },
-  {
-   "id": "52448755093",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "Dissolution paid, subscription cancellation set and the final question answered on 11 Dec; nothing is pending."
-  },
-  {
-   "id": "52577766528",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-12",
-   "reason": "The agent confirmed with the tax team how the return was filed and sent the fax receipt on 12 Dec; the customer's request is fully answered."
-  },
-  {
-   "id": "52679856788",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-12",
-   "reason": "The agent gave a final answer that the service is not offered and the customer should use the state; nothing is pending."
-  },
-  {
-   "id": "52488896130",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "Both questions were answered, the second with a partner recommendation on 11 Dec, and the customer has not replied."
-  },
-  {
-   "id": "52434324053",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent gave a complete answer with a partner option on 11 Dec and asked for nothing further from the customer."
-  },
-  {
-   "id": "52316340750",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The customer accepted the refund and the agent confirmed on 15 Dec it was started with a 5 to 7 business day arrival; nothing is pending."
-  },
-  {
-   "id": "51883191151",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent gave the tax team's full answer to the customer's last questions on 11 Dec and asked for nothing further."
-  },
-  {
-   "id": "52931678338",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Agent confirmed no reinstatement will be filed and told the customer there is nothing else to do; no question is pending."
-  },
-  {
    "id": "52861099264",
    "pipeline": "Customer Care",
    "ownerId": "82737503",
@@ -823,198 +295,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-15",
    "reason": "Customer only thanked the agent on 15 Dec; the dissolution is with the state and doola will upload the document once approved."
-  },
-  {
-   "id": "52724220328",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "Agent answered all three questions on 14 Dec with bank alternatives and guidance, and asked the customer for nothing."
-  },
-  {
-   "id": "52696058472",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent gave a complete answer on 14 Dec about not needing a US signer; no information was requested from the customer."
-  },
-  {
-   "id": "52685827953",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent confirmed on 14 Dec the subscription is set to cancel, which completes the customer's request."
-  },
-  {
-   "id": "52699189573",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent sent the guide and phone number recommendation on 14 Dec as a final answer and asked for nothing."
-  },
-  {
-   "id": "52717047060",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent confirmed on 14 Dec that the subscription and registered agent are cancelled with no further charges; nothing is pending."
-  },
-  {
-   "id": "52855578732",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "Customer's fee question was answered twice by 15 Dec and the customer was told to go ahead and submit in the dashboard."
-  },
-  {
-   "id": "52682817898",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-16",
-   "reason": "Partnership enquiry was handed to the partnerships team on 14 Dec and the agent said the ticket was being closed."
-  },
-  {
-   "id": "52695724888",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Agent removed the incorrect text from the address on 14 Dec and confirmed the final address; the request is done."
-  },
-  {
-   "id": "52633418154",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent confirmed on 14 Dec the refund was processed; the cancellation and refund request is complete."
-  },
-  {
-   "id": "52557056604",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Agent answered, handed the tax question to the tax team and closed out the thread; the customer only acknowledged."
-  },
-  {
-   "id": "52448128870",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "Agent gave the filing deadlines and fees on 11 Dec, which answered all of the customer's questions."
-  },
-  {
-   "id": "52429653071",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "Agent confirmed the company is active and answered the registered agent fee question on 11 Dec; nothing else is open."
-  },
-  {
-   "id": "52480902658",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "Agent passed the commission question to the partnership team and said the ticket was being closed."
-  },
-  {
-   "id": "52381939333",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Agent explained the issue, escalated it and said the conversation continues in another ticket."
-  },
-  {
-   "id": "52446971044",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent gave step by step payment instructions on 14 Dec and asked the customer for nothing."
-  },
-  {
-   "id": "52400260918",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent confirmed on 14 Dec that engineering fixed the problem and the customer can now form a new company."
   },
   {
    "id": "52393347434",
@@ -1041,18 +321,6 @@ export default {
    "reason": "Customer chose to close the company; agent said on 14 Dec the dissolution was submitted and doola awaits state approval."
   },
   {
-   "id": "52057930313",
-   "pipeline": "Customer Care",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "Cancellation was confirmed earlier; the last message was only an optional feedback follow-up."
-  },
-  {
    "id": "52633476481",
    "pipeline": "Customer Care",
    "ownerId": "82737503",
@@ -1063,42 +331,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-15",
    "reason": "Payment was received and the dissolution submitted on 15 Dec; doola is waiting on the state to confirm it."
-  },
-  {
-   "id": "52674607023",
-   "pipeline": "Account Management",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "Agent confirmed the account email and gave steps to update the other company; no further action is pending."
-  },
-  {
-   "id": "52434285372",
-   "pipeline": "Account Management",
-   "ownerId": "82737503",
-   "agent": "Minakshi Banik",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Customer declined the quote and asked for the matter to be marked resolved; the agent acknowledged on 15 Dec."
-  },
-  {
-   "id": "52479004031",
-   "pipeline": "Customer Care",
-   "ownerId": "81459751",
-   "agent": "Christabelle Brown",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "The customer confirmed on 12 Dec that the account was moved and logged in, and the agent's final reply on 14 Dec confirmed the ownership change with nothing pending from either side."
   },
   {
    "id": "52635710649",
@@ -1113,18 +345,6 @@ export default {
    "reason": "The customer's 13 Dec billing question about renewal benefits has no doola answer; the only reply asked for details on a separate human support request, so doola still owes a response."
   },
   {
-   "id": "52970336139",
-   "pipeline": "Customer Care",
-   "ownerId": "82737514",
-   "agent": "Maricar Joyce Deocampo",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-16",
-   "reason": "After doola listed the tax filing options, the customer replied on 16 Dec that they are not interested, so nothing is pending from either side."
-  },
-  {
    "id": "52881835795",
    "pipeline": "Customer Care",
    "ownerId": "82737514",
@@ -1137,18 +357,6 @@ export default {
    "reason": "The last doola message on 16 Dec only relayed the bookkeeping team's answer that the bank sync takes up to 24 hours and asked the customer for nothing, so the open item sits with the internal bookkeeping sync."
   },
   {
-   "id": "52996936085",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-16",
-   "reason": "The agent confirmed the cancellation and explained the effects on 15 Dec; nothing is pending from either side."
-  },
-  {
    "id": "52862175259",
    "pipeline": "Customer Care",
    "ownerId": "82350790",
@@ -1159,18 +367,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
    "reason": "The agent's last reply on 15 Dec said Operations is processing the formation and the EIN will be applied for next, so the next step sits with the internal team."
-  },
-  {
-   "id": "52673375564",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent fully answered the billing question on 14 Dec and the customer has not written back; no action is pending."
   },
   {
    "id": "52716732488",
@@ -1197,42 +393,6 @@ export default {
    "reason": "The latest message is from a doola sales colleague on 15 Dec asking the customer which plan they want, so doola is waiting for the customer's answer."
   },
   {
-   "id": "52691385346",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-16",
-   "reason": "The agent sent complete answers to all six plan questions on 16 Dec and asked for nothing; the preparer will contact them later when tax prep starts."
-  },
-  {
-   "id": "52443546931",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent declined the repeated request for payment or funding on 15 Dec with a final answer, and there is nothing left to do."
-  },
-  {
-   "id": "23181954829",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "New",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2025-05-01",
-   "reason": "A live chat login issue from May 2025 where the agent asked if it was solved and got no reply in over a year; the ticket is stale."
-  },
-  {
    "id": "52778616715",
    "pipeline": "Account Management",
    "ownerId": "82350790",
@@ -1243,42 +403,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-16",
    "reason": "The agent's last message on 16 Dec said Operations is checking whether the forms can be reloaded and whether they are still needed, so the next step is internal."
-  },
-  {
-   "id": "52893652119",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "On 14 Dec the agent confirmed the cancellation and that no further charges will be made; the customer asked for nothing more."
-  },
-  {
-   "id": "52722666414",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "This is a recruiting vendor pitch; the agent replied on 14 Dec pointing to the careers page and nothing is pending."
-  },
-  {
-   "id": "52690935812",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent answered all three customer questions on 14 Dec and asked for nothing, so no customer action is pending."
   },
   {
    "id": "52690158239",
@@ -1293,18 +417,6 @@ export default {
    "reason": "The agent said on 14 Dec the dissolution is in progress and doola will notify the customer when done, so the next step sits with the filings team."
   },
   {
-   "id": "52682046383",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent fully answered the annual report and renewal questions on 14 Dec and asked the customer for nothing."
-  },
-  {
    "id": "52715644840",
    "pipeline": "Customer Care",
    "ownerId": "296043115",
@@ -1315,42 +427,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-15",
    "reason": "The customer said on 15 Dec he will wait; doola owes a refund amount (pending approval) and a referral payout date, and the agent states no customer action is needed."
-  },
-  {
-   "id": "52433702000",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent confirmed the login email was changed with sign-in steps; the request is complete."
-  },
-  {
-   "id": "52448415649",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-16",
-   "reason": "The customer wrote on 16 Dec that everything is fine and thanked the agent; the question was answered and nothing is pending."
-  },
-  {
-   "id": "52374621766",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent confirmed the EIN was obtained online and is in the dashboard, with no further action required."
   },
   {
    "id": "52375548803",
@@ -1377,18 +453,6 @@ export default {
    "reason": "The customer agreed to the card conditions on 15 Dec, so doola owes the Card Authorization Form; the agent's later follow-up asked the same question again."
   },
   {
-   "id": "52400098699",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent gave the final outcome from the bank and alternative providers; no information is requested from the customer."
-  },
-  {
    "id": "51919034545",
    "pipeline": "Customer Care",
    "ownerId": "296043115",
@@ -1399,54 +463,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-14",
    "reason": "The agent confirmed corrected documents were sent and is waiting for the customer to sign, ship and return scans in January 2027."
-  },
-  {
-   "id": "52877346740",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent answered the bookkeeping question on 15 Dec and no information or decision was requested from the customer."
-  },
-  {
-   "id": "52874714374",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent resent the emails to the requested address on 15 Dec and asked the customer for nothing."
-  },
-  {
-   "id": "52674463752",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent gave a complete answer on dissolution options on 14 Dec and the customer has no pending request."
-  },
-  {
-   "id": "52680811094",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent fully answered the tax coverage questions on 14 Dec and requested nothing from the customer."
   },
   {
    "id": "52697602057",
@@ -1473,54 +489,6 @@ export default {
    "reason": "The name amendment is awaiting state approval and doola will then upload documents and update the IRS; nothing is pending from the customer."
   },
   {
-   "id": "52680030481",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent answered all follow-up questions on 15 Dec and the customer has nothing pending."
-  },
-  {
-   "id": "52697900459",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-16",
-   "reason": "On 16 Dec the customer said the matter is settled between his companies and to leave things as they are."
-  },
-  {
-   "id": "52433364115",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent gave a final answer on 11 Dec that doola does not handle sales tax and referred the customer to a partner; no reply is needed."
-  },
-  {
-   "id": "52435884816",
-   "pipeline": "Account Management",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-11",
-   "reason": "The agent confirmed the filing was done and answered the remaining questions on 11 Dec; no customer action is pending."
-  },
-  {
    "id": "52010452283",
    "pipeline": "Account Management",
    "ownerId": "296043115",
@@ -1531,30 +499,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
    "reason": "On 15 Dec the agent asked the customer to choose between an invoice or authorizing a charge, and the customer has not answered."
-  },
-  {
-   "id": "52723910744",
-   "pipeline": "Account Management",
-   "ownerId": "953066904",
-   "agent": "Fatima Sindhu",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "On 14 Dec the agent confirmed the subscription cancellation and that the refund was initiated; nothing is pending from either side."
-  },
-  {
-   "id": "52650068006",
-   "pipeline": "Account Management",
-   "ownerId": "953066904",
-   "agent": "Fatima Sindhu",
-   "current": "Waiting on customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent confirmed the new member was added and ownership updated as requested; the request is complete with nothing pending."
   },
   {
    "id": "52449620316",
@@ -1591,18 +535,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
    "reason": "The agent answered the dissolution status question on 15 Dec and asked nothing of the customer; the dissolution is with the state and doola is tracking it."
-  },
-  {
-   "id": "52481893484",
-   "pipeline": "Customer Care",
-   "ownerId": "953066904",
-   "agent": "Fatima Sindhu",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent answered what the subscription includes and asked nothing of the customer; the question is resolved."
   },
   {
    "id": "52886223169",
@@ -1675,90 +607,6 @@ export default {
    "confidence": "High",
    "lastActivity": "2026-12-13",
    "reason": "The agent replied that the CPA was asked to look into the missing consultation follow-up email and will reach out; no customer action is pending."
-  },
-  {
-   "id": "52885439398",
-   "pipeline": "Customer Care",
-   "ownerId": "89694522",
-   "agent": "Shubham Bajaj",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent answered every question on 14 Dec, said nothing is needed from the customer now, and the customer has not written since."
-  },
-  {
-   "id": "52475616331",
-   "pipeline": "Customer Care",
-   "ownerId": "89694522",
-   "agent": "Shubham Bajaj",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "The sender asked for merchant processing; the agent answered on 11 Dec that doola is not a payment processor and nothing further is pending."
-  },
-  {
-   "id": "52409114759",
-   "pipeline": "Customer Care",
-   "ownerId": "89694522",
-   "agent": "Shubham Bajaj",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The customer said on 11 Dec they will set up a new partnership instead and the agent acknowledged it; the request is finished."
-  },
-  {
-   "id": "52128784806",
-   "pipeline": "Customer Care",
-   "ownerId": "89694522",
-   "agent": "Shubham Bajaj",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent gave the corrected estimated tax figures and answered all questions in full on 8 Dec with nothing requested; the customer has not replied since."
-  },
-  {
-   "id": "52875643481",
-   "pipeline": "Customer Care",
-   "ownerId": "89694523",
-   "agent": "Harman Singh",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent answered the final Mercury card question on 15 Dec after the customer said thanks and that the application was submitted; nothing is pending from either side."
-  },
-  {
-   "id": "52855578665",
-   "pipeline": "Customer Care",
-   "ownerId": "89694523",
-   "agent": "Harman Singh",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent explained that doola gives no grants and the customer replied 'Thank you and I will' on 15 Dec, so the conversation is complete."
-  },
-  {
-   "id": "52863261284",
-   "pipeline": "Account Management",
-   "ownerId": "82737513",
-   "agent": "Art Flores",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-16",
-   "reason": "The agent told the customer the tax team had already answered and the customer replied 'Awesome, thank you so much' on 16 Dec; nothing is outstanding."
   },
   {
    "id": "52117945606",
@@ -1915,30 +763,6 @@ export default {
    "confidence": "Medium",
    "lastActivity": "2026-12-13",
    "reason": "The proactive update on 10 Dec says the filing is in the state queue and doola will email on approval; the customer has not written back, so the wait is on the state and doola's filings team."
-  },
-  {
-   "id": "50306509393",
-   "pipeline": "Account Management",
-   "ownerId": "296045699",
-   "agent": "Parshwa Mehta",
-   "current": "New",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-10-30",
-   "reason": "The agent replied in late Oct handing the customer to the sales team, the customer only said thanks, and an internal note says duplicate, closing."
-  },
-  {
-   "id": "48197513587",
-   "pipeline": "Customer Care",
-   "ownerId": "372382838",
-   "agent": "Riley Johnsen",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-04",
-   "reason": "The agent told the customer that the sales team had reached out and to reply there; nothing is pending from doola on this ticket."
   }
  ]
 };
