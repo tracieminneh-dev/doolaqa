@@ -56,7 +56,7 @@ a.tk:hover{background:var(--s-blue)}
 <body>
 <div class="wrap">
   <h1>Ticket scanner</h1>
-  <p class="sub" id="meta">Open HubSpot tickets whose status doesn't match the conversation.</p>
+  <p class="sub" id="meta">Open HubSpot tickets whose status doesn't match the last email in the ticket.</p>
   <div id="app"><p class="sub" style="margin-top:30px">Loading the latest scan…</p></div>
 </div>
 <script src="/assets/shell.js"></script>
@@ -91,7 +91,7 @@ fetch("/api/admin/review?view=scan",{credentials:"same-origin",cache:"no-store"}
 
 function render(){
   var items=scan.items||[],status=items.filter(function(x){return x.section==="status";}),close=items.filter(function(x){return x.section==="close";});
-  document.getElementById("meta").textContent="Open HubSpot tickets whose status doesn't match the conversation. Last scan: "+fmt(scan.scannedAt)+", "+scan.checked+" open tickets read.";
+  document.getElementById("meta").textContent="Open HubSpot tickets whose status doesn't match the last email in the ticket. Last scan: "+fmt(scan.scannedAt)+", "+scan.checked+" open tickets read.";
   var agents={};status.forEach(function(x){agents[x.agent]=(agents[x.agent]||0)+1;});
   var toInternal=status.filter(function(x){return x.correct==="Waiting on Internal Team";}).length;
   var h='<div class="tiles">'+
@@ -115,7 +115,7 @@ function render(){
     '<div class="field"><label for="fC">Correct status</label><select id="fC"><option value="">Any</option>'+ORDER.filter(function(o){return o!=="Closed";}).map(function(s){return '<option>'+esc(s)+'</option>';}).join("")+'</select></div>'+
     '<button class="btn ghost" id="csv" type="button">Export CSV</button></div>'+
     '<div class="card"><div class="tblwrap"><table><thead><tr><th>Agent</th><th>Ticket</th><th>Pipeline</th><th>Current status</th><th></th><th>Correct status</th><th>Why</th><th>Last activity</th></tr></thead><tbody id="rows"></tbody></table></div></div>'+
-    '<p class="note">Statuses in HubSpot are not changed by this page. Open a ticket to fix its status. Medium confidence flags are worth a quick check first. A ticket whose last doola message is a check-in such as \"may I help you with any other concern?\" is fine on Waiting on customer and is not flagged. Only the doola Customer Support queue gets \"should be closed\" flags (below).</p>';
+    '<p class="note"><b>How statuses are judged:</b> only the last email in the ticket counts. Last email from the customer: Waiting on us (or New if doola has not replied yet). Last email from the agent that needs the customer to do or answer something, including a check-in such as \"may I help you with any other concern?\": Waiting on customer. Last email from the agent saying another team is handling it, with nothing asked of the customer: Waiting on Internal Team. Only the doola Customer Support queue gets \"should be closed\" flags (below). Statuses in HubSpot are not changed by this page.</p>';
   // doola Customer Support close list
   h+='<h2 style="--c:var(--green)">doola Customer Support: tickets to close</h2>'+
     '<p class="sub" style="margin:-4px 0 12px">Tickets owned by the doola Customer Support queue where the conversation looks finished. Desired status: Closed.</p>'+

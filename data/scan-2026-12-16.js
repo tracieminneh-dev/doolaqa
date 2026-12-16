@@ -1,37 +1,13 @@
 // Ticket scanner run: open Customer Care and Account Management tickets whose status
 // doesn't match the conversation. No customer names; reasons are paraphrased.
 export default {
- "scannedAt": "2026-12-16T06:31:46.473Z",
- "checked": 471,
+ "scannedAt": "2026-12-16T10:44:48.397Z",
+ "checked": 473,
  "pipelines": [
   "Customer Care",
   "Account Management"
  ],
  "items": [
-  {
-   "id": "52862650275",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "doola confirmed the customer understanding on 15 Dec; no open question."
-  },
-  {
-   "id": "52695727284",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on Customer",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Customer only replied that they are already a customer to a marketing email and doola acknowledged."
-  },
   {
    "id": "52468772473",
    "pipeline": "Customer Care",
@@ -42,19 +18,7 @@ export default {
    "section": "close",
    "confidence": "High",
    "lastActivity": "2026-12-13",
-   "reason": "Customer confirmed on 13 Dec the matter is taken care of and doola acknowledged."
-  },
-  {
-   "id": "52476204890",
-   "pipeline": "Customer Care",
-   "ownerId": "89330581",
-   "agent": "doola Customer Support",
-   "current": "Waiting on us",
-   "correct": "Closed",
-   "section": "close",
-   "confidence": "High",
-   "lastActivity": "2026-12-11",
-   "reason": "Automated survey email only; nothing for doola to do."
+   "reason": "Last email (13 Dec) is doola saying 'you're welcome' after the customer confirmed the issue is taken care of."
   },
   {
    "id": "52475727377",
@@ -66,7 +30,19 @@ export default {
    "section": "close",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "Customer thanked doola on 13 Dec and doola acknowledged; conversation is finished."
+   "reason": "Last email (14 Dec) is doola saying 'you're welcome' after the customer confirmed the EIN was issued."
+  },
+  {
+   "id": "52862650275",
+   "pipeline": "Customer Care",
+   "ownerId": "89330581",
+   "agent": "doola Customer Support",
+   "current": "Waiting on Customer",
+   "correct": "Closed",
+   "section": "close",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is doola confirming the filing deadline and asking nothing of the customer."
   },
   {
    "id": "52965848929",
@@ -78,7 +54,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "doola told the customer on 15 Dec the request was passed to a specialist, so the next step is internal."
+   "reason": "Last email (15 Dec) is doola saying the request was passed to a support specialist, and it asks nothing of the customer."
   },
   {
    "id": "52866198136",
@@ -90,7 +66,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "doola told the customer on 15 Dec the email change was routed to a specialist, so the next step is internal."
+   "reason": "Last email (15 Dec) is doola saying the contact email change was routed to a support specialist who will follow up, with nothing asked of the customer."
   },
   {
    "id": "52866034500",
@@ -102,7 +78,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "doola routed the customer tax return questions to a specialist on 14 Dec, so the next step is internal."
+   "reason": "Last email (14 Dec) is doola saying the request was routed to a support specialist for review, with nothing asked of the customer."
   },
   {
    "id": "52991980634",
@@ -112,57 +88,9 @@ export default {
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent replied on 15 Dec saying the filing team was asked to check the state fee and cancellation eligibility and she would update the customer; nothing is pending from the customer."
-  },
-  {
-   "id": "52909879839",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
-   "reason": "The agent said the dissolution was filed on 8 Dec and told the customer nothing is needed from them; doola is waiting on the state certificate and then the tax team."
-  },
-  {
-   "id": "52910653445",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent replied on 15 Dec that the dissolution is filed and the team is chasing the certificate; the customer has nothing to provide."
-  },
-  {
-   "id": "52931368767",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent said on 15 Dec the dissolution was filed and the tax team will handle the short-year return once the certificate arrives; the customer has nothing outstanding."
-  },
-  {
-   "id": "52693081688",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-12",
-   "reason": "The agent explained the EIN application is with the IRS and doola will notify the customer when it arrives; the customer has nothing to provide."
+   "reason": "Last email (15 Dec) is from the agent saying the filing team is checking the state fee and cancellation eligibility and she will update the customer, with dissolution steps shared as optional."
   },
   {
    "id": "52714239329",
@@ -174,7 +102,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-12",
-   "reason": "The agent told the customer on 12 Dec she reached out to the internal team about the name error and will update them."
+   "reason": "Last email (12 Dec) is from the agent saying she has reached out to the internal team about the name discrepancy and will update the customer, asking nothing of them."
   },
   {
    "id": "52697271702",
@@ -185,20 +113,8 @@ export default {
    "correct": "Waiting on Internal Team",
    "section": "status",
    "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent said the team is processing the data erasure request and she will follow up when complete; no customer input is needed."
-  },
-  {
-   "id": "52675983746",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
    "lastActivity": "2026-12-12",
-   "reason": "The agent said the IRS address update was filed and can take up to 90 days; doola will share the updated document when it arrives."
+   "reason": "Last email (12 Dec) is from the agent saying the team is processing the data erasure request and she will follow up once it is complete, asking nothing of the customer."
   },
   {
    "id": "52544864318",
@@ -210,43 +126,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "The customer supplied the tax advisor name and the agent replied on 15 Dec that she will check with that advisor and update the customer."
-  },
-  {
-   "id": "52539288464",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The customer paid and the agent replied on 15 Dec that the team is moving forward with the order; nothing is requested from the customer."
-  },
-  {
-   "id": "52791022386",
-   "pipeline": "Customer Care",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent answered all questions after checking with the filing team, the SS-4 was faxed on 11 Dec and the EIN is pending with the IRS, so no customer action is outstanding."
-  },
-  {
-   "id": "52898110104",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent told the customer a colleague would look into the request on 15 Dec; the next step sits with that colleague, not the customer."
+   "reason": "Last email (15 Dec) is from the agent saying she will check with the tax advisor the customer met and update them, asking nothing of the customer."
   },
   {
    "id": "52687498260",
@@ -257,20 +137,8 @@ export default {
    "correct": "Waiting on Internal Team",
    "section": "status",
    "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent said she had reached out to the tax team and would update the customer once they replied; nothing is pending from the customer."
-  },
-  {
-   "id": "52947916473",
-   "pipeline": "Account Management",
-   "ownerId": "1541663346",
-   "agent": "Annie Kapoor",
-   "current": "Waiting on customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent said the team is following up with the IRS by phone about the delayed EIN and will update the customer once it arrives; no customer action is pending."
+   "lastActivity": "2026-12-11",
+   "reason": "Last email (11 Dec) is from the agent saying she has already reached out to the tax team and will keep the customer posted, asking nothing of the customer."
   },
   {
    "id": "51957049466",
@@ -282,31 +150,79 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "The customer sent the signed forms and the agent replied on 14 Dec that they were forwarded to the team for review; the next step is internal."
+   "reason": "Last email (14 Dec) is from the agent saying the signed documents were forwarded to the team for review, with nothing needed from the customer."
   },
   {
-   "id": "52861099264",
+   "id": "52898110104",
+   "pipeline": "Account Management",
+   "ownerId": "1541663346",
+   "agent": "Annie Kapoor",
+   "current": "Waiting on customer",
+   "correct": "Waiting on Internal Team",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is a short thank you from the agent, after she told the customer a colleague would look into the request and reply, so nothing is pending from the customer."
+  },
+  {
+   "id": "52947916473",
+   "pipeline": "Account Management",
+   "ownerId": "1541663346",
+   "agent": "Annie Kapoor",
+   "current": "Waiting on customer",
+   "correct": "Waiting on Internal Team",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from the agent saying the team is chasing the IRS by phone and the customer will be told once the EIN arrives, asking nothing of the customer."
+  },
+  {
+   "id": "52682817898",
    "pipeline": "Customer Care",
    "ownerId": "82737503",
    "agent": "Minakshi Banik",
    "current": "Waiting on us",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "Customer only thanked the agent on 15 Dec; the dissolution is with the state and doola will upload the document once approved."
+   "confidence": "Medium",
+   "lastActivity": "2026-12-14",
+   "reason": "Last email (14 Dec) is from the agent pointing the customer to the partnership form and saying the Partnership team has been looped in and will follow up, asking nothing of the customer."
   },
   {
-   "id": "52393347434",
+   "id": "52480902658",
    "pipeline": "Customer Care",
    "ownerId": "82737503",
    "agent": "Minakshi Banik",
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "High",
+   "confidence": "Medium",
    "lastActivity": "2026-12-11",
-   "reason": "Customer paid and sent the updated agreement; operations is preparing the amendment and the agent has asked the customer for nothing."
+   "reason": "Last email (11 Dec) is from the agent saying the Partnership team is looped in to follow up directly, asking nothing of the customer."
+  },
+  {
+   "id": "52557056604",
+   "pipeline": "Customer Care",
+   "ownerId": "82737503",
+   "agent": "Minakshi Banik",
+   "current": "Waiting on Customer",
+   "correct": "Waiting on Internal Team",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from the agent saying the tax team will answer in another ticket, asking nothing of the customer."
+  },
+  {
+   "id": "52381939333",
+   "pipeline": "Customer Care",
+   "ownerId": "82737503",
+   "agent": "Minakshi Banik",
+   "current": "Waiting on Customer",
+   "correct": "Waiting on Internal Team",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from the agent saying the issue is escalated and a colleague is handling it in another ticket, asking nothing of the customer."
   },
   {
    "id": "52150492825",
@@ -316,9 +232,9 @@ export default {
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "High",
+   "confidence": "Medium",
    "lastActivity": "2026-12-14",
-   "reason": "Customer chose to close the company; agent said on 14 Dec the dissolution was submitted and doola awaits state approval."
+   "reason": "Last email (14 Dec) is from the agent saying the Operations team has filed the dissolution and the state decision is awaited, asking nothing of the customer."
   },
   {
    "id": "52633476481",
@@ -328,21 +244,57 @@ export default {
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "High",
+   "confidence": "Medium",
    "lastActivity": "2026-12-15",
-   "reason": "Payment was received and the dissolution submitted on 15 Dec; doola is waiting on the state to confirm it."
+   "reason": "Last email (15 Dec) is from the agent saying the dissolution has been submitted to the state and the customer will be notified on approval, asking nothing of the customer."
   },
   {
-   "id": "52635710649",
+   "id": "52990590356",
+   "pipeline": "Customer Care",
+   "ownerId": "89694524",
+   "agent": "Dennis Piffen",
+   "current": "Waiting on Internal Team",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "High",
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (16 Dec) is from the agent asking the customer to reply with a screenshot of the form request and the exact deadline date."
+  },
+  {
+   "id": "52986266119",
+   "pipeline": "Customer Care",
+   "ownerId": "89694524",
+   "agent": "Dennis Piffen",
+   "current": "Waiting on Internal Team",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "High",
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (16 Dec) is from the agent asking the customer to reply with the payment receipt attached."
+  },
+  {
+   "id": "52445410357",
+   "pipeline": "Customer Care",
+   "ownerId": "89694524",
+   "agent": "Dennis Piffen",
+   "current": "Waiting on Internal Team",
+   "correct": "Waiting on us",
+   "section": "status",
+   "confidence": "High",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from the customer replying to the bookkeeping team with the transaction details that were requested, so doola owes the next reply."
+  },
+  {
+   "id": "52432438087",
    "pipeline": "Customer Care",
    "ownerId": "81459751",
    "agent": "Christabelle Brown",
-   "current": "Waiting on Customer",
+   "current": "Waiting on Internal Team",
    "correct": "Waiting on us",
    "section": "status",
    "confidence": "Medium",
-   "lastActivity": "2026-12-13",
-   "reason": "The customer's 13 Dec billing question about renewal benefits has no doola answer; the only reply asked for details on a separate human support request, so doola still owes a response."
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (15 Dec) is from the customer replying 'okay' after the agent said another team member would review and then send the invoice, so the ball is back with doola."
   },
   {
    "id": "52881835795",
@@ -354,43 +306,7 @@ export default {
    "section": "status",
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
-   "reason": "The last doola message on 16 Dec only relayed the bookkeeping team's answer that the bank sync takes up to 24 hours and asked the customer for nothing, so the open item sits with the internal bookkeeping sync."
-  },
-  {
-   "id": "52862175259",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent's last reply on 15 Dec said Operations is processing the formation and the EIN will be applied for next, so the next step sits with the internal team."
-  },
-  {
-   "id": "52716732488",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent's last message on 15 Dec said Operations is checking the IRS submission and will resubmit if needed, so doola owes the next step, not the customer."
-  },
-  {
-   "id": "52679877926",
-   "pipeline": "Customer Care",
-   "ownerId": "82350790",
-   "agent": "Anna H",
-   "current": "Waiting on us",
-   "correct": "Waiting on Customer",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-16",
-   "reason": "The latest message is from a doola sales colleague on 15 Dec asking the customer which plan they want, so doola is waiting for the customer's answer."
+   "reason": "Last email (15 Dec) is from the agent relaying the Bookkeeping Team's answer that the bank sync takes up to 24 hours; it asks nothing of the customer and the next step sits with an internal process."
   },
   {
    "id": "52778616715",
@@ -402,19 +318,55 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-16",
-   "reason": "The agent's last message on 16 Dec said Operations is checking whether the forms can be reloaded and whether they are still needed, so the next step is internal."
+   "reason": "Last email (16 Dec) is from the agent saying the forms were raised with the Operations team to check and she will update once they reply, asking nothing of the customer."
   },
   {
-   "id": "52690158239",
+   "id": "52949032750",
    "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
+   "ownerId": "82350790",
+   "agent": "Anna H",
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
    "confidence": "High",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent said on 14 Dec the dissolution is in progress and doola will notify the customer when done, so the next step sits with the filings team."
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (16 Dec) is from the agent saying the engineering team is working on a fix and she will update the customer, with no request to the customer."
+  },
+  {
+   "id": "52716732488",
+   "pipeline": "Customer Care",
+   "ownerId": "82350790",
+   "agent": "Anna H",
+   "current": "Waiting on Customer",
+   "correct": "Waiting on Internal Team",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from the agent explaining the Operations team is checking the filing and will resubmit it, and the refund was declined, asking nothing of the customer."
+  },
+  {
+   "id": "52679877926",
+   "pipeline": "Customer Care",
+   "ownerId": "82350790",
+   "agent": "Anna H",
+   "current": "Waiting on us",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from a doola sales colleague asking the customer which tax plan they want to subscribe to."
+  },
+  {
+   "id": "23181954829",
+   "pipeline": "Customer Care",
+   "ownerId": "82350790",
+   "agent": "Anna H",
+   "current": "New",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2025-05-01",
+   "reason": "Last message (1 May 2025, live chat) is from an agent asking whether the customer's login issue was solved, and the customer never replied."
   },
   {
    "id": "52715644840",
@@ -426,7 +378,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "The customer said on 15 Dec he will wait; doola owes a refund amount (pending approval) and a referral payout date, and the agent states no customer action is needed."
+   "reason": "Last email (15 Dec) is from the agent giving a refund and referral reward update, saying no action is needed from the customer while internal teams confirm the payout date and refund amount."
   },
   {
    "id": "52375548803",
@@ -438,19 +390,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent said the registered agent change was filed and is processing with the state until 14 Jan; nothing is needed from the customer."
-  },
-  {
-   "id": "52430856012",
-   "pipeline": "Customer Care",
-   "ownerId": "296043115",
-   "agent": "Jesi Alderite",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on us",
-   "section": "status",
-   "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The customer agreed to the card conditions on 15 Dec, so doola owes the Card Authorization Form; the agent's later follow-up asked the same question again."
+   "reason": "Last email (15 Dec) is from the agent saying the registered agent change has been filed and is being processed, with nothing asked of the customer."
   },
   {
    "id": "51919034545",
@@ -461,8 +401,8 @@ export default {
    "correct": "Waiting on Customer",
    "section": "status",
    "confidence": "Medium",
-   "lastActivity": "2026-12-14",
-   "reason": "The agent confirmed corrected documents were sent and is waiting for the customer to sign, ship and return scans in January 2027."
+   "lastActivity": "2026-12-09",
+   "reason": "Last email (9 Dec) is from the agent saying the request stays open while doola awaits the customer's scanned signed documents and shipping tracking number."
   },
   {
    "id": "52697602057",
@@ -474,7 +414,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "The customer paid on 15 Dec and the agent said she is coordinating with the filings team; the next step is internal."
+   "reason": "Last email (15 Dec) is from the agent confirming payment was received and that the Filing Team is processing the address amendment, with nothing asked of the customer."
   },
   {
    "id": "52667603575",
@@ -486,7 +426,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "The name amendment is awaiting state approval and doola will then upload documents and update the IRS; nothing is pending from the customer."
+   "reason": "Last email (14 Dec) is from the agent saying the name amendment is awaiting state approval and doola will update the customer, with nothing asked of the customer."
   },
   {
    "id": "52010452283",
@@ -496,9 +436,9 @@ export default {
    "current": "Waiting on Internal Team",
    "correct": "Waiting on customer",
    "section": "status",
-   "confidence": "Medium",
+   "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "On 15 Dec the agent asked the customer to choose between an invoice or authorizing a charge, and the customer has not answered."
+   "reason": "Last email (15 Dec) is from the agent asking the customer to choose between receiving an invoice or authorizing a charge on the saved card."
   },
   {
    "id": "52449620316",
@@ -510,7 +450,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "On 14 Dec the agent told the customer the dispute and reimbursement request was being reviewed by the team, so the next step sits internally."
+   "reason": "Last email (14 Dec) is from the agent saying the customer's complaint will be reviewed by the internal team and an update will follow, asking nothing of the customer."
   },
   {
    "id": "52080938070",
@@ -520,33 +460,9 @@ export default {
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "Medium",
+   "confidence": "High",
    "lastActivity": "2026-12-11",
-   "reason": "The customer confirmed the address and on 11 Dec the agent said formation is starting now; nothing is outstanding from the customer."
-  },
-  {
-   "id": "52920996178",
-   "pipeline": "Customer Care",
-   "ownerId": "953066904",
-   "agent": "Fatima Sindhu",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent answered the dissolution status question on 15 Dec and asked nothing of the customer; the dissolution is with the state and doola is tracking it."
-  },
-  {
-   "id": "52886223169",
-   "pipeline": "Customer Care",
-   "ownerId": "89694521",
-   "agent": "Doris R",
-   "current": "Waiting on us",
-   "correct": "Waiting on Customer",
-   "section": "status",
-   "confidence": "Medium",
-   "lastActivity": "2026-12-15",
-   "reason": "doola sent the payment link on 15 Dec and the customer only acknowledged it; nothing is owed by doola, the next step is the customer paying the invoice."
+   "reason": "Last email (11 Dec) is from the agent confirming the formation is starting and the filing and IRS application are being handled by doola, with nothing needed from the customer."
   },
   {
    "id": "52671059352",
@@ -558,7 +474,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "The agent replied on 14 Dec that the tax team was nudged for an update on the short-year return; nothing was asked of the customer."
+   "reason": "Last email (14 Dec) is from the agent saying the tax team has been nudged and will update the customer, asking nothing of them."
   },
   {
    "id": "52694337713",
@@ -568,21 +484,33 @@ export default {
    "current": "Waiting on Customer",
    "correct": "Waiting on Internal Team",
    "section": "status",
-   "confidence": "High",
+   "confidence": "Medium",
    "lastActivity": "2026-12-15",
-   "reason": "The agent told the sender on 15 Dec the partnership proposal sits with the Partnerships team, who will contact them; no customer action is pending."
+   "reason": "Last email (15 Dec) is from the agent saying the proposal sits with the Partnerships team, who will contact the sender, and asks nothing of them."
   },
   {
-   "id": "52670369962",
+   "id": "52790465432",
    "pipeline": "Customer Care",
    "ownerId": "89694521",
    "agent": "Doris R",
-   "current": "Waiting on Customer",
-   "correct": "Waiting on Internal Team",
+   "current": "Waiting on us",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (16 Dec) is from the agent telling the customer to go ahead and pay the shared invoice, with the filing team following up on the SS-4."
+  },
+  {
+   "id": "52029237931",
+   "pipeline": "Customer Care",
+   "ownerId": "89694521",
+   "agent": "Doris R",
+   "current": "Waiting on Internal Team",
+   "correct": "Waiting on Customer",
    "section": "status",
    "confidence": "Medium",
    "lastActivity": "2026-12-15",
-   "reason": "The agent answered the last customer question on 14 Dec and asked for nothing; the dissolution filing and tax return are with doola internal teams."
+   "reason": "Last email (15 Dec) is from the agent asking the customer to send the film rights agreement, ownership details and the investment agreement with cap table."
   },
   {
    "id": "51888134686",
@@ -594,19 +522,43 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-14",
-   "reason": "The customer sent draft tax return corrections and the agent said on 14 Dec the tax team has them and will update; nothing is pending from the customer."
+   "reason": "Last email (14 Dec) is from the agent saying the tax team has the requested corrections and will update the customer, asking nothing of them."
   },
   {
-   "id": "52689049960",
-   "pipeline": "Account Management",
-   "ownerId": "89694522",
-   "agent": "Shubham Bajaj",
-   "current": "Waiting on customer",
-   "correct": "Waiting on Internal Team",
+   "id": "52948476976",
+   "pipeline": "Customer Care",
+   "ownerId": "89694521",
+   "agent": "Doris R",
+   "current": "Waiting on us",
+   "correct": "Waiting on Customer",
    "section": "status",
    "confidence": "High",
-   "lastActivity": "2026-12-13",
-   "reason": "The agent replied that the CPA was asked to look into the missing consultation follow-up email and will reach out; no customer action is pending."
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (16 Dec) is from the agent asking the customer to confirm the description update and whether to proceed with the paid address amendment."
+  },
+  {
+   "id": "52871983241",
+   "pipeline": "Customer Care",
+   "ownerId": "89694522",
+   "agent": "Shubham Bajaj",
+   "current": "Waiting on Internal Team",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "High",
+   "lastActivity": "2026-12-16",
+   "reason": "Last email (16 Dec) is from the agent asking the customer to confirm whether to update the principal address with the IRS."
+  },
+  {
+   "id": "52855458133",
+   "pipeline": "Customer Care",
+   "ownerId": "89694521",
+   "agent": "Doris R",
+   "current": "Waiting on Internal Team",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-15",
+   "reason": "Last email (15 Dec) is from the agent asking the customer for three company name options, alongside items still pending with other teams."
   },
   {
    "id": "52117945606",
@@ -618,7 +570,7 @@ export default {
    "section": "status",
    "confidence": "High",
    "lastActivity": "2026-12-15",
-   "reason": "The customer replied on 15 Dec asking what happens with the dissolution and doola has not answered since."
+   "reason": "Last email (15 Dec) is from the customer asking what happens with the dissolution, so doola owes the next reply."
   },
   {
    "id": "51887846226",
@@ -629,8 +581,32 @@ export default {
    "correct": "Waiting on Internal Team",
    "section": "status",
    "confidence": "High",
-   "lastActivity": "2026-12-15",
-   "reason": "The agent said on 14 Dec the Florida registration was filed on 4 Dec and doola is waiting on the state to approve it; nothing is pending from the customer."
+   "lastActivity": "2026-12-14",
+   "reason": "Last email (14 Dec) is from doola saying the filing was submitted to the state and doola will upload the documents once the state responds, asking nothing of the customer."
+  },
+  {
+   "id": "50306509393",
+   "pipeline": "Account Management",
+   "ownerId": "296045699",
+   "agent": "Parshwa Mehta",
+   "current": "New",
+   "correct": "Waiting on us",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-10-30",
+   "reason": "Last email (27 Oct) is from the customer replying with thanks after doola had already replied, so the ticket is not New and sits with doola."
+  },
+  {
+   "id": "48197513587",
+   "pipeline": "Customer Care",
+   "ownerId": "372382838",
+   "agent": "Riley Johnsen",
+   "current": "Waiting on us",
+   "correct": "Waiting on Customer",
+   "section": "status",
+   "confidence": "Medium",
+   "lastActivity": "2026-12-04",
+   "reason": "Last email (3 Sep) is from the agent asking the customer to check their inbox for the sales team's outreach and respond."
   }
  ]
 };
