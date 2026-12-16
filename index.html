@@ -196,6 +196,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
 .adminbtn:hover{text-decoration:none;background:var(--s-blue)}
 .adminbtn:focus-visible,.reset:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
+<link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
 <div class="brandbar" aria-hidden="true"></div>
@@ -2507,5 +2508,6 @@ fetch("/api/data",{cache:"no-store"}).then(function(r){return r.ok?r.json():null
   render();
 }).catch(function(){});
 </script>
+<script src="/assets/shell.js"></script>
 </body>
 </html>

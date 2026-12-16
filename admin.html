@@ -170,6 +170,7 @@ footer{margin-top:52px;padding-top:24px;font-size:12.5px;color:var(--text3);posi
 footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--yellow),var(--blue),var(--green),var(--pink))}
 @media (max-width:600px){h1{font-size:25px}.pct{font-size:30px}}
 </style>
+<link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
 <div class="brandbar" aria-hidden="true"></div>
@@ -406,7 +407,7 @@ async function init(){
     showLogin(s.setup&&s.setup.login===false?notSet:null);
     return;
   }
-  show("loginView",false);show("adminView",true);show("signOut",true);show("trOpen",true);
+  show("loginView",false);show("adminView",true);show("signOut",true);
   $("who").textContent="Signed in as "+s.email;
   renderSetup(s.setup);
   await loadData();
@@ -854,7 +855,7 @@ function closeTeamReport(){
   renderCharts();
 }
 $("trOpen").addEventListener("click",function(){if(document.body.classList.contains("team-view"))closeTeamReport();else openTeamReport();});
-window.addEventListener("hashchange",function(){if(location.hash==="#team-report"&&!$("adminView").hidden)openTeamReport();});
+window.addEventListener("hashchange",function(){if($("adminView").hidden)return;if(location.hash==="#team-report")openTeamReport();else if(document.body.classList.contains("team-view"))closeTeamReport();});
 
 $("trSend").addEventListener("click",async function(){
   var team=$("trTeam").value,label=team==="all"?"all teams":team;
@@ -1246,5 +1247,6 @@ $("addBtn").addEventListener("click",async function(){
 
 init();
 </script>
+<script src="/assets/shell.js"></script>
 </body>
 </html>

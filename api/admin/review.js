@@ -4,11 +4,13 @@ import { requireAdmin } from "../../lib/auth.js";
 import { ticketsForReview, saveReview } from "../../lib/review.js";
 import { isMonth } from "../../lib/cycles.js";
 import { listDisputes, resolveDispute } from "../../lib/disputes.js";
+import { latestScan } from "../../lib/scans.js";
 import { json, route, readJsonBody, HttpError } from "../../lib/http.js";
 
 export const GET = route(async (request) => {
   requireAdmin(request);
   const p = new URL(request.url).searchParams;
+  if (p.get("view") === "scan") return json({ scan: latestScan() });
   const month = p.get("month");
   if (!isMonth(month)) throw new HttpError(400, "Pick a month.");
   if (p.get("view") === "disputes") return json({ month, disputes: await listDisputes(month) });
