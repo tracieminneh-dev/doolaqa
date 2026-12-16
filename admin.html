@@ -133,7 +133,17 @@ tr:last-child td{border-bottom:0}
 .trtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .trtile{border-radius:14px;padding:14px}.trtile .l{font-size:12px;font-weight:700;color:var(--text2)}
 .trtile .v{font-size:24px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}.trtile .d{font-size:12.5px;color:var(--text2);margin-top:2px}
-.trgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-bottom:14px}
+.trgrid{display:block}.trgrid>.card{margin-bottom:14px}
+body.team-view #adminView>*:not(#trSection){display:none!important}
+body.team-view #trSection{display:block}
+.trhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.trhead h2{margin:0}.trhead .sub{margin:4px 0 0}
+.bars .bar-r{transition:opacity .15s}.bars:hover .bar-r{opacity:.6}.bars .grp:hover .bar-r,.bars .grp:focus .bar-r{opacity:1}
+.remarks h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin:14px 0 4px}
+.remarks h4:first-child{margin-top:0}
+.trsmalls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.trsmalls .mini{background:var(--bg);border-radius:14px;padding:12px}
+.trsmalls h4{margin:0 0 6px;font-size:13px}
 .wrow{display:grid;grid-template-columns:150px 1fr 112px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px}
 .wrow .nm{display:flex;align-items:center;gap:8px;font-weight:600}.wrow .nm i{width:10px;height:10px;border-radius:3px;flex:none}
 .wtrack{position:relative;height:12px;background:var(--track,#F2F2F2);border-radius:99px;overflow:hidden}
@@ -199,23 +209,25 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
     </div>
 
     <section id="trSection" hidden>
-    <h2 class="y" id="team-report">Team report</h2>
+    <div class="trhead">
+      <div><h2 class="y" id="team-report">Team report</h2><p class="sub">QA performance for the whole team, month on month. Separate from individual agent reports.</p></div>
+    </div>
     <div class="controls" style="background:var(--s-yellow)">
       <div class="field" style="max-width:280px"><label for="trTeam">Team</label>
         <select id="trTeam"><option value="all">All teams</option><option>Customer Care</option><option>Account Management</option></select></div>
       <button class="btn blue" id="trSend" type="button">Send to #operations-managers</button>
-      <button class="btn ghost" id="trClose" type="button">Hide report</button>
     </div>
     <div class="msg" id="trMsg" hidden style="margin-bottom:12px"></div>
     <div class="trtiles" id="trTiles"></div>
-    <div class="trgrid">
-      <div class="card"><h3>Weights in use</h3><div class="cs" id="trWeightsSub"></div><div id="trWeights"></div>
-        <p class="note" style="margin-top:10px">Bars show how many of each weight's points the team earned in the latest month; the grey track is the weight itself. Change weights in Settings; they apply to every month.</p></div>
-      <div class="card chart"><h3>QA performance by month</h3><div class="cs">Combined QA %, by month, against the 95% target</div><div id="trTrend"></div></div>
-    </div>
+    <div class="card" style="margin-bottom:14px"><h3>Remarks on performance and trends</h3><div class="remarks" id="trAnalysis"></div></div>
+    <div class="card chart" style="margin-bottom:14px"><h3>QA performance by month</h3><div class="cs" id="trTrendSub">Combined QA %, by month, against the 95% target</div><div id="trTrend"></div></div>
+    <div class="card" style="margin-bottom:14px"><h3>Weights in use</h3><div class="cs" id="trWeightsSub"></div><div id="trWeights"></div>
+      <p class="note" style="margin-top:10px">Each bar shows how many of that weight's points the team earned in the latest month; the grey track is the weight itself. Change weights in Settings; they apply to every month.</p></div>
+    <div class="card chart" style="margin-bottom:14px"><h3>Dimensions: this month against last month</h3><div class="cs" id="trCompareSub">Average score out of 5</div><div id="trCompare"></div></div>
     <div class="card chart" style="margin-bottom:14px"><h3>Where the score comes from</h3><div class="cs">Points earned by each weighted dimension, by month (they add up to the Combined QA %)</div><div id="trStack"></div></div>
-    <div class="card chart" style="margin-bottom:14px"><h3>Each dimension by month</h3><div class="cs">Average score out of 5</div><div class="smalls" id="trDims"></div></div>
-    <div class="card"><h3>Analysis</h3><ul class="analysis" id="trAnalysis"></ul></div>
+    <div class="card chart" style="margin-bottom:14px"><h3>Each dimension by month</h3><div class="cs">Average score out of 5</div><div class="trsmalls" id="trDims"></div></div>
+    <div class="card chart" style="margin-bottom:14px"><h3>Agents by band</h3><div class="cs" id="trBandsSub"></div><div id="trBands"></div></div>
+    </section>
     </section>
 
     <h2>Performance month on month</h2>
@@ -585,6 +597,7 @@ function renderCharts(){
 /* ---------------- team report ---------------- */
 var DIM_KEYS=["accuracy","clarity","empathy","policy","effort"];
 var DIM_COLOR=["var(--dim-1)","var(--dim-2)","var(--dim-3)","var(--dim-4)","var(--dim-5)"];
+var DIM_COLOR_HEX=["#1F9D55","#4F8FF6","#B88A00","#7A5AF8","#D9577A"];
 function weightShares(){
   var w=state.data&&state.data.weights?DIM_KEYS.map(function(k){return Number(state.data.weights[k])||0;}):[20,20,20,20,20];
   var sum=w.reduce(function(a,b){return a+b;},0)||1;
@@ -654,6 +667,106 @@ function stackChart(host,opt){
   tbl.appendChild(tb);det.appendChild(tbl);host.appendChild(det);
 }
 function signed(v,d){return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(d==null?1:d);}
+// Vertical bar chart: one or more series per category, value labels on top,
+// hover tooltip per group, and a table view.
+function barChart(host,opt){
+  host.textContent="";
+  var series=opt.series,cats=opt.cats;
+  if(series.length>1){
+    var lg=el("div",{class:"legend sq"});
+    series.forEach(function(sr){var sp=el("span");var k=el("i");k.style.background=typeof sr.color==="function"?"var(--text)":sr.color;if(sr.opacity)k.style.opacity=sr.opacity;sp.appendChild(k);sp.appendChild(document.createTextNode(sr.name));lg.appendChild(sp);});
+    host.appendChild(lg);
+  }
+  var plot=el("div",{class:"plot"});host.appendChild(plot);
+  var W=Math.max(opt.small?200:320,host.clientWidth||600),H=opt.height||250,m={l:34,r:opt.target!=null?70:12,t:20,b:opt.small?22:28};
+  var iw=W-m.l-m.r,ih=H-m.t-m.b,lo=opt.domain[0],hi=opt.domain[1];
+  var y=function(v){return m.t+ih*(1-(v-lo)/(hi-lo));};
+  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":opt.aria,class:"bars"});
+  opt.ticks.forEach(function(v){
+    svg.appendChild(svgEl("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1}));
+    var t=svgEl("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end",class:"num"});t.textContent=opt.fmtTick(v);svg.appendChild(t);
+  });
+  if(opt.target!=null){
+    svg.appendChild(svgEl("line",{x1:m.l,x2:W-m.r,y1:y(opt.target),y2:y(opt.target),stroke:"var(--text3)","stroke-width":1,"stroke-dasharray":"4 3"}));
+    var tg=svgEl("text",{x:W-m.r+6,y:y(opt.target)+4});tg.textContent="Target "+opt.target+"%";svg.appendChild(tg);
+  }
+  var slot=iw/Math.max(cats.length,1),gw=Math.min(slot*0.78,series.length*(opt.small?30:46)),bw=(gw-(series.length-1)*2)/series.length;
+  var tip=el("div",{class:"tip"});tip.hidden=true;
+  cats.forEach(function(c,j){
+    var x0=m.l+slot*j+(slot-gw)/2;
+    var lab=svgEl("text",{x:m.l+slot*(j+0.5),y:H-6,"text-anchor":"middle"});lab.textContent=c;svg.appendChild(lab);
+    var g=svgEl("g",{class:"grp",tabindex:0,"aria-label":(opt.full?opt.full[j]:c)+": "+series.map(function(sr){return sr.name+" "+(sr.values[j]==null?"no data":opt.fmt(sr.values[j]));}).join(", ")});
+    series.forEach(function(sr,i){
+      var v=sr.values[j];if(v==null)return;
+      var bx=x0+i*(bw+2),top=y(Math.max(lo,v)),h=Math.max(1,y(lo)-top),r=Math.min(4,bw/2,h);
+      var color=typeof sr.color==="function"?sr.color(v,j):sr.color;
+      var d="M"+bx+","+(top+h)+"V"+(top+r)+"Q"+bx+","+top+" "+(bx+r)+","+top+"H"+(bx+bw-r)+"Q"+(bx+bw)+","+top+" "+(bx+bw)+","+(top+r)+"V"+(top+h)+"Z";
+      var p=svgEl("path",{d:d,fill:color,class:"bar-r"});if(sr.opacity)p.setAttribute("fill-opacity",sr.opacity);g.appendChild(p);
+      if(opt.labels!==false&&bw>=16){var t=svgEl("text",{x:bx+bw/2,y:top-5,"text-anchor":"middle",class:"num","font-size":opt.small?"10":"11","font-weight":"700"});t.textContent=opt.fmtLabel?opt.fmtLabel(v):opt.fmt(v);g.appendChild(t);}
+    });
+    g.appendChild(svgEl("rect",{x:m.l+slot*j,y:m.t,width:slot,height:ih,fill:"transparent"}));
+    function showTip(px){
+      tip.textContent="";tip.appendChild(el("div",{class:"tm"},opt.full?opt.full[j]:c));
+      series.forEach(function(sr){var r=el("div",{class:"row"});var sp=el("span");var k=el("i");var v=sr.values[j];
+        k.style.background=typeof sr.color==="function"?sr.color(v,j):sr.color;if(sr.opacity)k.style.opacity=sr.opacity;sp.appendChild(k);sp.appendChild(document.createTextNode(sr.name));
+        r.appendChild(sp);r.appendChild(el("b",null,v==null?"No data":opt.fmt(v)));tip.appendChild(r);});
+      tip.hidden=false;var left=px+14;if(left+200>plot.clientWidth)left=Math.max(0,px-210);tip.style.left=left+"px";tip.style.top="6px";
+    }
+    g.addEventListener("pointermove",function(ev){showTip(ev.clientX-svg.getBoundingClientRect().left);});
+    g.addEventListener("pointerleave",function(){tip.hidden=true;});
+    g.addEventListener("focus",function(){showTip((m.l+slot*(j+0.5))*plot.clientWidth/W);});g.addEventListener("blur",function(){tip.hidden=true;});
+    svg.appendChild(g);
+  });
+  plot.appendChild(svg);plot.appendChild(tip);
+  if(!opt.small){
+    var det=el("details",{class:"tbl"});det.appendChild(el("summary",null,"View as table"));
+    var tbl=el("table");var hr=el("tr");hr.appendChild(el("th",null,opt.catName||"Month"));series.forEach(function(sr){hr.appendChild(el("th",null,sr.name));});
+    var th=el("thead");th.appendChild(hr);tbl.appendChild(th);var tb=el("tbody");
+    cats.forEach(function(c,j){var tr=el("tr");tr.appendChild(el("td",null,opt.full?opt.full[j]:c));series.forEach(function(sr){tr.appendChild(el("td",{class:"num"},sr.values[j]==null?"No data":opt.fmt(sr.values[j])));});tb.appendChild(tr);});
+    tbl.appendChild(tb);det.appendChild(tbl);host.appendChild(det);
+  }
+}
+var TR_TEAM_COLOR={"All teams":"#B88A00","Customer Care":"#4F8FF6","Account Management":"#D9577A"};
+var BAND_FILL={A:"#1F9D55",B:"#4F8FF6",C:"#B88A00",D:"#D9577A"};
+var BAND_NAME={A:"A Exceptional",B:"B Adequate",C:"C Fair",D:"D Weak"};
+
+// Written remarks: always at least five sentences, split into performance and trends.
+function teamRemarks(o){
+  var L=o.L,P=o.P,ws=o.ws,full=o.full,li=o.li,pi=o.pi,scope=o.team==="all"?"The team":o.team,perf=[],trend=[];
+  var b=band(L.combined);
+  perf.push(scope+" scored <b>"+L.combined.toFixed(1)+"%</b> in "+full[li]+", which is "+BAND_NAME[b]+", across "+L.n+" scored tickets.");
+  perf.push(L.combined<95?"That leaves a gap of <b>"+(95-L.combined).toFixed(1)+" points</b> to the 95% target, so the team is not yet at the standard.":"That meets the 95% target.");
+  var order=L.dims.map(function(v,i){return i;}).sort(function(a,c){return L.dims[c]-L.dims[a];});
+  perf.push("The strongest dimension is <b>"+DIMS[order[0]]+"</b> at "+L.dims[order[0]].toFixed(2)+" / 5, and the weakest is <b>"+DIMS[order[4]]+"</b> at "+L.dims[order[4]].toFixed(2)+" / 5.");
+  var lost=L.lost.map(function(v,i){return i;}).sort(function(a,c){return L.lost[c]-L.lost[a];});
+  perf.push("Most points are lost on <b>"+DIMS[lost[0]]+"</b> ("+L.lost[lost[0]].toFixed(1)+" of its "+ws.share[lost[0]].toFixed(0)+" points) and then "+DIMS[lost[1]]+" ("+L.lost[lost[1]].toFixed(1)+"), so coaching there will lift the combined score fastest.");
+  var bands=o.bands,nAg=bands.A+bands.B+bands.C+bands.D;
+  if(nAg)perf.push(nAg+" agents were scored: "+bands.A+" in band A, "+bands.B+" in B, "+bands.C+" in C and "+bands.D+" in D"+(bands.C+bands.D?", so "+(bands.C+bands.D)+" need focused coaching to reach B.":"."));
+  if(L.notes!=null)perf.push("HubSpot notes were complete on <b>"+L.notes.toFixed(0)+"%</b> of scored tickets against a 100% target"+(L.notes<50?", which is the biggest process gap to close.":"."));
+  if(o.teams&&o.teams.length===2&&o.teams[0][1]!=null&&o.teams[1][1]!=null){
+    var a=o.teams[0],c=o.teams[1],hiT=a[1]>=c[1]?a:c,loT=a[1]>=c[1]?c:a;
+    perf.push(hiT[0]+" leads at "+hiT[1].toFixed(1)+"%, "+(hiT[1]-loT[1]).toFixed(1)+" points ahead of "+loT[0]+" at "+loT[1].toFixed(1)+"%.");
+  }
+  if(P){
+    var d=L.combined-P.combined;
+    trend.push("Compared with "+full[pi]+", the combined score is "+(d>=0?"<b>up ":"<b>down ")+Math.abs(d).toFixed(1)+" points</b> (from "+P.combined.toFixed(1)+"% to "+L.combined.toFixed(1)+"%).");
+    var ch=L.dims.map(function(v,i){return v-P.dims[i];}),up=0,dn=0;ch.forEach(function(v,i){if(v>ch[up])up=i;if(v<ch[dn])dn=i;});
+    trend.push("<b>"+DIMS[up]+"</b> improved the most ("+signed(ch[up],2)+" on a 5-point scale)"+(ch[dn]<0?", while <b>"+DIMS[dn]+"</b> went down ("+signed(ch[dn],2)+") and needs attention.":", and no dimension went down."));
+    if(o.moves&&o.moves.length>1){var mv=o.moves;trend.push("Among agents scored in both months, <b>"+esc(mv[0][0])+"</b> improved most ("+signed(mv[0][1])+" points)"+(mv[mv.length-1][1]<0?" and <b>"+esc(mv[mv.length-1][0])+"</b> dropped most ("+signed(mv[mv.length-1][1])+" points).":", and nobody dropped."));}
+    if(L.notes!=null&&P.notes!=null)trend.push("HubSpot notes coverage moved "+signed(L.notes-P.notes,0)+" points since "+full[pi]+".");
+  }
+  if(o.series&&o.series.filter(function(v){return v!=null;}).length>=3){
+    var vs=o.series.filter(function(v){return v!=null;}),rising=vs.every(function(v,i){return i===0||v>=vs[i-1];}),falling=vs.every(function(v,i){return i===0||v<=vs[i-1];});
+    trend.push("Over the "+vs.length+" published months the score has "+(rising?"risen every month":falling?"fallen every month":"moved up and down")+", from "+vs[0].toFixed(1)+"% to "+vs[vs.length-1].toFixed(1)+"%"+(rising&&vs[vs.length-1]<95?"; at the latest pace the target is still some way off.":"."));
+  }
+  if(!P)trend.push("This is the first published month, so trends will show once the next month is scored.");
+  if(o.methodNote)trend.push("<span style=\"color:var(--text2)\">Response time stopped counting toward Policy & Process from November 2026, so part of November's Policy rise comes from that rule change rather than behaviour.</span>");
+  // Never fewer than five sentences in total.
+  var extra=["Clarity & Structure","Empathy & Tone"].map(function(n){var i=DIMS.indexOf(n);return n+" averages "+L.dims[i].toFixed(2)+" / 5 this month.";});
+  while(perf.length+trend.length<5&&extra.length)perf.push(extra.shift());
+  return {perf:perf,trend:trend};
+}
+
 function renderTeamReport(){
   if(!state.cycles.length||!$("trTiles")||$("trSection").hidden)return;
   var ws=weightShares(),months=teamMonths(),team=$("trTeam").value;
@@ -662,90 +775,87 @@ function renderTeamReport(){
   var li=-1;for(var i=stats.length-1;i>=0;i--)if(stats[i]){li=i;break;}
   if(li<0){$("trTiles").textContent="";$("trAnalysis").textContent="";return;}
   var L=stats[li],P=null,pi=-1;for(i=li-1;i>=0;i--)if(stats[i]){P=stats[i];pi=i;break;}
-  // tiles
   var best=0,worst=0;L.dims.forEach(function(v,i){if(v>L.dims[best])best=i;if(v<L.dims[worst])worst=i;});
   var b=band(L.combined);
+  // tiles
   var tiles=[
     ["Combined QA, "+full[li],L.combined.toFixed(1)+"%",P?signed(L.combined-P.combined)+" pts vs "+full[pi]:"First month","var(--s-blue)"],
-    ["Band",{A:"A Exceptional",B:"B Adequate",C:"C Fair",D:"D Weak"}[b],(95-L.combined>0?(95-L.combined).toFixed(1)+" pts to the 95% target":"Target met"),"var(--s-yellow)"],
+    ["Band",BAND_NAME[b],(95-L.combined>0?(95-L.combined).toFixed(1)+" pts to the 95% target":"Target met"),"var(--s-yellow)"],
     ["Strongest dimension",DIMS[best],L.dims[best].toFixed(2)+" / 5","var(--s-green)"],
     ["Weakest dimension",DIMS[worst],L.dims[worst].toFixed(2)+" / 5","var(--s-pink)"]];
   var th=$("trTiles");th.textContent="";
   tiles.forEach(function(t){var d=el("div",{class:"trtile"});d.style.background=t[3];d.appendChild(el("div",{class:"l"},t[0]));
     var v=el("div",{class:"v"},t[1]);if(t[1].length>10)v.style.fontSize="17px";d.appendChild(v);d.appendChild(el("div",{class:"d"},t[2]));th.appendChild(d);});
+  // QA by month: grouped bars
+  var teamsList=team==="all"?["All teams"].concat(Object.keys(state.roster)):[team];
+  var tSeries=teamsList.map(function(tm){
+    var vals=tm==="All teams"?stats.map(function(st){return st?st.combined:null;}):monthsFor(function(t){return t.pipeline===tm;}).map(function(mm){var st=monthStats(mm,ws);return st?st.combined:null;});
+    return {name:tm,color:TR_TEAM_COLOR[tm],values:vals};
+  });
+  var allv=[];tSeries.forEach(function(x){allv=allv.concat(x.values);});var dom=pctDomain(allv);
+  $("trTrendSub").textContent="Combined QA %, by month, against the 95% target"+(team==="all"?", for all teams and each team":"");
+  barChart($("trTrend"),{cats:labels,full:full,series:tSeries,domain:dom.domain,ticks:dom.ticks,target:95,height:270,
+    fmt:function(v){return v.toFixed(1)+"%";},fmtLabel:function(v){return v.toFixed(0)+"%";},fmtTick:function(v){return v+"%";},aria:"Combined QA % by month"});
   // weights in use
   var equal=ws.raw.every(function(x){return x===ws.raw[0];});
   $("trWeightsSub").textContent=(equal?"Equal weights":"Custom weights")+" · points earned in "+full[li];
-  var wb=$("trWeights");wb.textContent="";
-  var maxShare=Math.max.apply(null,ws.share)||1;
+  var wb=$("trWeights");wb.textContent="";var maxShare=Math.max.apply(null,ws.share)||1;
   DIMS.forEach(function(d,i){
     var r=el("div",{class:"wrow"});
-    var nm=el("div",{class:"nm"});var k=el("i");k.style.background=DIM_COLOR[i];nm.appendChild(k);nm.appendChild(document.createTextNode(d.replace(" & "," & ")));r.appendChild(nm);
-    var tr=el("div",{class:"wtrack"});tr.title=DIMS[i]+": "+L.earned[i].toFixed(1)+" of "+ws.share[i].toFixed(0)+" points";
+    var nm=el("div",{class:"nm"});var k=el("i");k.style.background=DIM_COLOR[i];nm.appendChild(k);nm.appendChild(document.createTextNode(d));r.appendChild(nm);
+    var tr=el("div",{class:"wtrack"});tr.title=d+": "+L.earned[i].toFixed(1)+" of "+ws.share[i].toFixed(0)+" points";
     var av=el("div",{class:"avail"});av.style.width=(ws.share[i]/maxShare*100)+"%";tr.appendChild(av);
     var er=el("div",{class:"earn"});er.style.width=(L.earned[i]/maxShare*100)+"%";er.style.background=DIM_COLOR[i];tr.appendChild(er);r.appendChild(tr);
     var p=el("div",{class:"pts"});p.innerHTML="<b>"+L.earned[i].toFixed(1)+"</b> of "+ws.share[i].toFixed(0)+" pts";r.appendChild(p);
     wb.appendChild(r);
   });
-  // trend
-  var tSeries=[];
-  if(team==="all"){
-    tSeries.push({name:"All teams",short:"All",color:"var(--text)",values:stats.map(function(st){return st?st.combined:null;})});
-    Object.keys(state.roster).forEach(function(tm){
-      var ms=monthsFor(function(t){return t.pipeline===tm;});
-      tSeries.push({name:tm,short:tm==="Customer Care"?"CC":"AM",color:TEAM_COLOR[tm],values:ms.map(function(mm){var st=monthStats(mm,ws);return st?st.combined:null;})});
-    });
-  }else tSeries.push({name:team,short:team==="Customer Care"?"CC":"AM",color:TEAM_COLOR[team],values:stats.map(function(st){return st?st.combined:null;})});
-  var all=[];tSeries.forEach(function(x){all=all.concat(x.values);});var dom=pctDomain(all);
-  lineChart($("trTrend"),{labels:labels,fullLabels:full,series:tSeries,domain:dom.domain,ticks:dom.ticks,target:95,
-    fmt:function(v){return v.toFixed(1)+"%";},fmtTick:function(v){return v+"%";},aria:"Combined QA % by month"});
-  // stacked contributions
+  // dimensions: this month vs last month (each dimension in its own colour)
+  var shortD=["Accuracy","Clarity","Empathy","Policy","Effort"];
+  var cmp=[];
+  if(P)cmp.push({name:full[pi],color:function(v,j){return DIM_COLOR_HEX[j];},opacity:0.38,values:P.dims.slice()});
+  cmp.push({name:full[li],color:function(v,j){return DIM_COLOR_HEX[j];},values:L.dims.slice()});
+  $("trCompareSub").textContent="Average score out of 5"+(P?", "+full[pi]+" (lighter) against "+full[li]:", "+full[li]);
+  barChart($("trCompare"),{cats:shortD,full:DIMS,catName:"Dimension",series:cmp,domain:[0,5],ticks:[0,1,2,3,4,5],height:250,
+    fmt:function(v){return v.toFixed(2);},fmtTick:function(v){return String(v);},aria:"Dimension averages, this month against last month"});
+  // where the score comes from
   stackChart($("trStack"),{months:months,stats:stats,labels:labels,full:full,ws:ws});
-  // dimension small multiples
+  // each dimension by month: bar small multiples
   var host=$("trDims");host.textContent="";
-  var slots=DIMS.map(function(d){var box=el("div",{class:"mini"});box.appendChild(el("h4",null,d+" · weight "+ws.share[DIMS.indexOf(d)].toFixed(0)));var c=el("div");box.appendChild(c);host.appendChild(box);return c;});
+  var slots=DIMS.map(function(d,i){var box=el("div",{class:"mini"});box.appendChild(el("h4",null,d+" · weight "+ws.share[i].toFixed(0)));var c=el("div");box.appendChild(c);host.appendChild(box);return c;});
   DIMS.forEach(function(d,i){
-    lineChart(slots[i],{small:true,height:130,labels:labels,fullLabels:full,
-      series:[{name:d,short:"",color:DIM_COLOR[i],values:stats.map(function(st){return st?st.dims[i]:null;})}],
-      domain:[1,5],ticks:[1,2,3,4,5],fmt:function(v){return v.toFixed(2);},fmtTick:function(v){return String(v);},aria:d+" by month"});
+    barChart(slots[i],{small:true,height:150,cats:labels,full:full,series:[{name:d,color:DIM_COLOR_HEX[i],values:stats.map(function(st){return st?st.dims[i]:null;})}],
+      domain:[0,5],ticks:[0,1,2,3,4,5],fmt:function(v){return v.toFixed(2);},fmtLabel:function(v){return v.toFixed(1);},fmtTick:function(v){return String(v);},aria:d+" by month"});
   });
-  // analysis
-  var out=[],scope=team==="all"?"The team":team;
-  out.push(scope+" scored <b>"+L.combined.toFixed(1)+"%</b> in "+full[li]+" ("+{A:"A Exceptional",B:"B Adequate",C:"C Fair",D:"D Weak"}[b]+")"+
-    (P?", "+(L.combined>=P.combined?"up ":"down ")+"<b>"+Math.abs(L.combined-P.combined).toFixed(1)+" points</b> from "+P.combined.toFixed(1)+"% in "+full[pi]:"")+
-    ". "+(L.combined<95?"It is "+(95-L.combined).toFixed(1)+" points short of the 95% target.":"That meets the 95% target."));
-  var lostOrder=L.lost.map(function(v,i){return i;}).sort(function(a,c){return L.lost[c]-L.lost[a];});
-  out.push("Most points are lost on <b>"+DIMS[lostOrder[0]]+"</b>: "+L.lost[lostOrder[0]].toFixed(1)+" of its "+ws.share[lostOrder[0]].toFixed(0)+" points (average "+L.dims[lostOrder[0]].toFixed(2)+" / 5), then "+DIMS[lostOrder[1]]+" ("+L.lost[lostOrder[1]].toFixed(1)+" points). Coaching there moves the combined score most.");
-  if(P){
-    var ch=L.dims.map(function(v,i){return v-P.dims[i];});
-    var up=0,dn=0;ch.forEach(function(v,i){if(v>ch[up])up=i;if(v<ch[dn])dn=i;});
-    out.push("Since "+full[pi]+": <b>"+DIMS[up]+"</b> moved most ("+signed(ch[up],2)+" on a 5-point scale)"+(ch[dn]<0?", while <b>"+DIMS[dn]+"</b> slipped ("+signed(ch[dn],2)+").":", and no dimension went down."));
-  }
-  if(team==="all"){
-    var tl=tSeries.slice(1).map(function(x){return x.name+" "+(x.values[li]==null?"no data":x.values[li].toFixed(1)+"%");});
-    if(tl.length===2)out.push("By team in "+full[li]+": "+tl.join(", ")+".");
-  }
-  var mL=months[li].tickets,mP=pi>=0?months[pi].tickets:[];
+  // agents by band (latest month)
   var agentPct=function(ts){var o={};ts.forEach(function(t){(o[t.agent]=o[t.agent]||[]).push(total(t.s));});Object.keys(o).forEach(function(k){o[k]=avg(o[k]);});return o;};
-  var aL=agentPct(mL),aP=agentPct(mP),bands={A:0,B:0,C:0,D:0};
+  var aL=agentPct(months[li].tickets),aP=pi>=0?agentPct(months[pi].tickets):{},bands={A:0,B:0,C:0,D:0};
   Object.keys(aL).forEach(function(k){bands[band(aL[k])]++;});
-  out.push("Agents by band in "+full[li]+": A "+bands.A+", B "+bands.B+", C "+bands.C+", D "+bands.D+".");
+  $("trBandsSub").textContent="Number of agents in each band, "+full[li];
+  barChart($("trBands"),{cats:["A Exceptional","B Adequate","C Fair","D Weak"],catName:"Band",series:[{name:"Agents",color:function(v,j){return BAND_FILL["ABCD"[j]];},values:[bands.A,bands.B,bands.C,bands.D]}],
+    domain:[0,Math.max(4,Math.ceil(Math.max(bands.A,bands.B,bands.C,bands.D)/2)*2)],ticks:(function(){var mx=Math.max(4,Math.ceil(Math.max(bands.A,bands.B,bands.C,bands.D)/2)*2),t=[];for(var v=0;v<=mx;v+=mx>8?2:1)t.push(v);return t;})(),
+    height:220,fmt:function(v){return v+" agent"+(v===1?"":"s");},fmtLabel:function(v){return String(v);},fmtTick:function(v){return String(v);},aria:"Agents by band"});
+  // remarks
   var moves=Object.keys(aL).filter(function(k){return aP[k]!=null;}).map(function(k){return [k,aL[k]-aP[k]];}).sort(function(a,c){return c[1]-a[1];});
-  if(moves.length>1)out.push("Most improved: <b>"+esc(moves[0][0])+"</b> ("+signed(moves[0][1])+" pts). "+(moves[moves.length-1][1]<0?"Biggest drop: <b>"+esc(moves[moves.length-1][0])+"</b> ("+signed(moves[moves.length-1][1])+" pts).":"Nobody dropped."));
-  if(L.notes!=null)out.push("HubSpot notes were complete on <b>"+L.notes.toFixed(0)+"%</b> of scored tickets"+(P&&P.notes!=null?" ("+signed(L.notes-P.notes,0)+" pts vs "+full[pi]+")":"")+", against a 100% target. Notes don't change scores.");
-  if(state.cycles.some(function(c){return c.month<"2026-11";})&&state.cycles.some(function(c){return c.month>="2026-11";}))
-    out.push("<span style=\"color:var(--text2)\">Method note: response time stopped counting toward Policy & Process from November 2026. September and October were scored with it, so part of November's Policy rise comes from that rule change rather than behaviour.</span>");
-  $("trAnalysis").innerHTML=out.map(function(x){return "<li>"+x+"</li>";}).join("");
+  var teams=team==="all"?tSeries.slice(1).map(function(x){return [x.name,x.values[li]];}):null;
+  var rm=teamRemarks({L:L,P:P,ws:ws,full:full,li:li,pi:pi,team:team,bands:bands,moves:moves,teams:teams,series:stats.map(function(st){return st?st.combined:null;}),
+    methodNote:state.cycles.some(function(c){return c.month<"2026-11";})&&state.cycles.some(function(c){return c.month>="2026-11";})});
+  $("trAnalysis").innerHTML="<h4>Performance</h4><ul class=\"analysis\">"+rm.perf.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>"+
+    (rm.trend.length?"<h4>Trends to note</h4><ul class=\"analysis\">"+rm.trend.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>":"");
 }
 $("trTeam").addEventListener("change",renderTeamReport);
 function openTeamReport(){
-  show("trSection",true);$("trOpen").textContent="Team report";
-  renderTeamReport();$("trSection").scrollIntoView({behavior:"smooth",block:"start"});
+  document.body.classList.add("team-view");show("trSection",true);$("trOpen").textContent="Back to admin";
+  window.scrollTo({top:0});renderTeamReport();
   if(location.hash!=="#team-report")history.replaceState(null,"","#team-report");
 }
-$("trOpen").addEventListener("click",openTeamReport);
+function closeTeamReport(){
+  document.body.classList.remove("team-view");show("trSection",false);show("trMsg",false);$("trOpen").textContent="Team report";
+  history.replaceState(null,"",location.pathname);window.scrollTo({top:0});
+  renderCharts();
+}
+$("trOpen").addEventListener("click",function(){if(document.body.classList.contains("team-view"))closeTeamReport();else openTeamReport();});
 window.addEventListener("hashchange",function(){if(location.hash==="#team-report"&&!$("adminView").hidden)openTeamReport();});
-$("trClose").addEventListener("click",function(){show("trSection",false);show("trMsg",false);history.replaceState(null,"",location.pathname);window.scrollTo({top:0,behavior:"smooth"});});
+
 $("trSend").addEventListener("click",async function(){
   var team=$("trTeam").value,label=team==="all"?"all teams":team;
   if(!confirm("Post the Team report for "+label+" to #operations-managers in Slack?"))return;
