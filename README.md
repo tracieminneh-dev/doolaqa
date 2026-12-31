@@ -45,11 +45,12 @@ Never put real values in this repository.
    email differs in Slack, set `SLACK_USER_MAP` to JSON such as
    `{"Anna H":"U0123ABC"}`. Without a HubSpot token the report can't look up
    HubSpot emails, so list every agent in `SLACK_USER_MAP`.
-5. **Optional: one-click runs.** `HUBSPOT_ACCESS_TOKEN` (private app with
+5. **Optional: one-click runs.** `HUBSPOT_ACCESS_TOKEN` (a HubSpot
+   service key; new private apps can't be created since October 2026; with
    scopes `tickets`, `crm.objects.notes.read`, `conversations.read`,
-   `crm.objects.owners.read`) plus `ANTHROPIC_API_KEY` switch on the
-   **Ping new QA cycle** button. Not needed: by default cycles are run through
-   Claude (see below).
+   `crm.objects.owners.read`) plus `ANTHROPIC_API_KEY` make the
+   **Ping new QA cycle** button score straight away. Not needed: without them a
+   ping is a request, which Claude picks up in a daily check.
 
 The admin page shows a checklist of what is still missing.
 

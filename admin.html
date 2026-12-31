@@ -267,7 +267,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
       </div>
       <div class="msg" id="reqMsg" role="status" hidden></div>
       <div class="reqs" id="reqList" hidden></div>
-      <p class="sub" id="claudeRunNote" style="margin:0" hidden>Anyone signed in here can ping a cycle. The request shows here for every lead until the month is scored. Scoring runs through Claude, which reads 10 closed tickets per agent, scores them against the rubric and publishes the month. Then review and approve it below.</p>
+      <p class="sub" id="claudeRunNote" style="margin:0" hidden>Anyone signed in here can ping a cycle. The request shows here for every lead until the month is scored. Claude checks for requests once a day, reads 10 closed tickets per agent, scores them against the rubric and publishes the month. A month still in progress is scored after it ends. A month that is already published is scored again on the same tickets. Then review and approve it below.</p>
       <p class="sub" id="autoRunNote" style="margin:0" hidden>Samples 10 closed tickets per agent from HubSpot, keeps the ones each agent answered, and scores them against the rubric. The month is published once every agent is finished. Keep this page open while it runs; if you close it, the run picks up where it left off next time.</p>
       <div id="runView" hidden>
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px">
@@ -981,7 +981,7 @@ function renderRequests(list){
   list.forEach(function(q){
     var row=el("div",{class:"reqrow"}),t=el("div");
     t.appendChild(el("b",null,q.label+(q.rescore?" (score again)":"")));
-    t.appendChild(document.createTextNode(" waiting to be scored. Requested by "+q.by+", "+whenText(q.at)+"."));
+    t.appendChild(document.createTextNode((q.month>=new Date().toISOString().slice(0,7)?" waiting for the month to end, then it is scored. Requested by ":" waiting to be scored. Requested by ")+q.by+", "+whenText(q.at)+"."));
     row.appendChild(t);
     var b=el("button",{class:"btn small ghost",type:"button","aria-label":"Withdraw the request for "+q.label},"Withdraw");
     b.addEventListener("click",async function(){
