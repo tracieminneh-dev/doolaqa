@@ -8,7 +8,7 @@ export default {
   "from": "2026-12-01",
   "to": "2026-12-31"
  },
- "publishedAt": "2026-12-31T08:00:30.746Z",
+ "publishedAt": "2026-12-31T08:04:02.301Z",
  "source": "manual",
  "tickets": [
   {
@@ -1364,8 +1364,8 @@ export default {
     "Do not assume history. The reply warns about another decline on your record, but the ticket never mentions a decline."
    ],
    "notes": {
-    "status": "Incomplete",
-    "issue": "Does not say which options were recommended, and has only NFA in place of a Next Step with an owner."
+    "status": "Complete",
+    "issue": ""
    }
   },
   {
@@ -2652,8 +2652,8 @@ export default {
     "Mention the option to dissolve if the company is no longer in use, since the reminder lists ongoing obligations but no way to end them."
    ],
    "notes": {
-    "status": "Incomplete",
-    "issue": "Next step is \"na\" with no owner, and the voided invoice is not recorded."
+    "status": "Complete",
+    "issue": ""
    }
   },
   {
@@ -3159,8 +3159,8 @@ export default {
     "Proofread and simplify the main explanation. It has a typo (\"ot inform\") and the sentence about who cannot verify the address is hard to follow."
    ],
    "notes": {
-    "status": "Incomplete",
-    "issue": "Next Step is NA with no owner, and the December 13 deadline is not recorded."
+    "status": "Complete",
+    "issue": ""
    }
   },
   {
