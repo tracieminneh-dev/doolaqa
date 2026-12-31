@@ -166,6 +166,17 @@ body.team-view #trSection{display:block}
 .tag2{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip);margin-left:6px}
 .tag2.ov{background:var(--s-yellow)} .tag2.ok{background:var(--s-green)}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.reqs{display:grid;gap:8px}
+.reqrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--s-yellow);border-radius:12px;padding:10px 14px;font-size:13.5px}
+.reqrow b{font-weight:700}
+details.audit{margin-top:42px;padding:0;overflow:hidden}
+details.audit>summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15px}
+details.audit>summary span{font-weight:500;font-size:13px;color:var(--text3);margin-left:8px}
+details.audit>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+details.audit .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px}
+details.audit td{vertical-align:top;overflow-wrap:anywhere}
+details.audit td:nth-child(-n+2){white-space:nowrap}
+details.audit table{min-width:460px}
 footer{margin-top:52px;padding-top:24px;font-size:12.5px;color:var(--text3);position:relative}
 footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--yellow),var(--blue),var(--green),var(--pink))}
 @media (max-width:600px){h1{font-size:25px}.pct{font-size:30px}}
@@ -254,8 +265,10 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
         <button class="btn blue" id="pingBtn" type="button">Ping new QA cycle</button>
         <button class="btn ghost" id="cancelBtn" type="button" hidden>Cancel run</button>
       </div>
-      <div class="msg info" id="claudeRunNote" hidden>QA cycles are run through Claude. Ask Claude in the QA project to <b>run QA for</b> the month (for example "run QA for November 2026"). Claude reads each agent's HubSpot threads and notes, scores them against the rubric, and publishes the month here; then review and approve it below. The button stays off until a HubSpot token and Claude API key are added in Vercel.</div>
-      <p class="sub" style="margin:0">Samples 10 closed tickets per agent from HubSpot, keeps the ones each agent answered, and scores them against the rubric. The month is published once every agent is finished. Keep this page open while it runs; if you close it, the run picks up where it left off next time.</p>
+      <div class="msg" id="reqMsg" role="status" hidden></div>
+      <div class="reqs" id="reqList" hidden></div>
+      <p class="sub" id="claudeRunNote" style="margin:0" hidden>Anyone signed in here can ping a cycle. The request shows here for every lead until the month is scored. Scoring runs through Claude, which reads 10 closed tickets per agent, scores them against the rubric and publishes the month. Then review and approve it below.</p>
+      <p class="sub" id="autoRunNote" style="margin:0" hidden>Samples 10 closed tickets per agent from HubSpot, keeps the ones each agent answered, and scores them against the rubric. The month is published once every agent is finished. Keep this page open while it runs; if you close it, the run picks up where it left off next time.</p>
       <div id="runView" hidden>
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px">
           <div class="pct num" id="runPct">0%</div>
@@ -331,6 +344,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;bord
       <thead><tr><th>Agent</th><th>Team</th><th>HubSpot owner ID</th><th>Status</th><th></th></tr></thead><tbody></tbody>
     </table></div></div>
     <p class="note">Paused agents are left out of new QA cycles and the dashboard roster; their past scores stay.</p>
+
+    <details class="card audit" id="audit">
+      <summary>Activity trail<span>Who did what on this page</span></summary>
+      <div class="msg" id="auMsg" hidden style="margin:0 18px 12px"></div>
+      <div class="tblwrap"><table id="auTbl"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody></tbody></table></div>
+      <div class="foot"><button class="btn small ghost" id="auMore" type="button" hidden>Show more</button><span class="sub" id="auCount"></span></div>
+    </details>
   </main>
 
   <footer>Bands: A Exceptional 90 to 100, B Adequate 70 to 89, C Fair 60 to 69, D Weak below 60. Target 95%.</footer>
@@ -366,6 +386,7 @@ async function api(path,opts){
   var res=await fetch(path,{method:opts.method||"GET",credentials:"same-origin",
     headers:opts.body?{"Content-Type":"application/json"}:{},body:opts.body?JSON.stringify(opts.body):undefined});
   var data=await res.json().catch(function(){return {};});
+  if(opts.method==="POST"&&!/\/log(in|out)$/.test(path)&&!(opts.body&&opts.body.action==="step"))auditChanged();
   if(res.status===401&&path.indexOf("/api/admin/login")<0){showLogin();throw new Error(data.error||"Please sign in.");}
   if(!res.ok)throw new Error(data.error||("Request failed ("+res.status+")"));
   return data;
@@ -429,9 +450,9 @@ function renderSetup(setup){
   });
   var oneClick=Boolean(setup.hubspot&&setup.claude);
   var o=el("div");o.appendChild(el("i",{class:"dot"+(oneClick?" on":"")}));
-  o.appendChild(el("span",null,oneClick?"One-click QA runs on":"QA runs through Claude (one-click runs optional)"));list.appendChild(o);
-  show("claudeRunNote",!oneClick);
-  $("pingBtn").disabled=!oneClick;
+  o.appendChild(el("span",null,oneClick?"One-click QA runs on":"QA runs through Claude, pings are logged as requests"));list.appendChild(o);
+  show("claudeRunNote",!oneClick);show("autoRunNote",oneClick);
+  $("pingBtn").disabled=false;
   state.oneClick=oneClick;
   if(setup.mock){var m=el("div");m.appendChild(el("i",{class:"dot"}));m.appendChild(el("span",null,"Local test mode: HubSpot, Claude and Slack are simulated"));list.appendChild(m);}
   show("setupCard",missing>0||setup.mock);
@@ -899,7 +920,7 @@ function fillMonthSelects(){
 function renderRun(run){
   state.run=run;
   var running=run&&run.status==="running";
-  $("pingBtn").disabled=running||!state.oneClick;show("cancelBtn",running);
+  $("pingBtn").disabled=Boolean(running);show("cancelBtn",running);
   if(!run){show("runView",false);return;}
   show("runView",true);
   $("runPct").textContent=run.percent+"%";
@@ -928,7 +949,7 @@ function renderRun(run){
 }
 
 async function refreshRun(resume){
-  try{var r=await api("/api/admin/run");renderRun(r.run);
+  try{var r=await api("/api/admin/run");renderRun(r.run);renderRequests(r.requests);
     if(resume&&r.run&&r.run.status==="running")loop();}
   catch(e){}
 }
@@ -954,15 +975,44 @@ async function loop(){
   if(wasPublished)await loadData();
 }
 
+function whenText(iso){return new Date(iso).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
+function renderRequests(list){
+  list=list||[];var box=$("reqList");box.textContent="";
+  list.forEach(function(q){
+    var row=el("div",{class:"reqrow"}),t=el("div");
+    t.appendChild(el("b",null,q.label+(q.rescore?" (score again)":"")));
+    t.appendChild(document.createTextNode(" waiting to be scored. Requested by "+q.by+", "+whenText(q.at)+"."));
+    row.appendChild(t);
+    var b=el("button",{class:"btn small ghost",type:"button","aria-label":"Withdraw the request for "+q.label},"Withdraw");
+    b.addEventListener("click",async function(){
+      if(!confirm("Withdraw the request to score "+q.label+"?"))return;
+      b.disabled=true;
+      try{var r=await api("/api/admin/run",{method:"POST",body:{action:"withdraw",month:q.month}});renderRequests(r.requests);showMsg("reqMsg","Withdrew the request for "+q.label+".",true);}
+      catch(e){showMsg("reqMsg",e.message);await refreshRun(false);}
+    });
+    row.appendChild(b);box.appendChild(row);
+  });
+  show("reqList",list.length>0);
+}
+async function requestCycle(month,label,published){
+  var text="Ping a new QA cycle for "+label+"?\n\nThis asks for the month to be scored. Your name goes on the request.";
+  if(published)text+="\n\n"+label+" is already published. Its scores and approvals stay as they are until new ones are published.";
+  if(!confirm(text))return;
+  var b=$("pingBtn");b.disabled=true;
+  try{var r=await api("/api/admin/run",{method:"POST",body:{action:"request",month:month}});renderRequests(r.requests);showMsg("reqMsg","Pinged. "+label+" is waiting to be scored.",true);}
+  catch(e){showMsg("reqMsg",e.message);await refreshRun(false);}
+  finally{b.disabled=false;}
+}
 $("pingBtn").addEventListener("click",async function(){
   var month=$("runMonth").value,mp=month.split("-"),label=MONTHS[Number(mp[1])-1]+" "+mp[0];
   var published=state.cycles.some(function(c){return c.month===month;});
+  if(!state.oneClick)return requestCycle(month,label,published);
   var text="Start a new QA cycle for "+label+"?\n\nThis reads up to about 200 HubSpot conversations and scores them with Claude (roughly 10 to 15 US dollars of API usage). The month is published to the dashboard once every agent is finished.";
   if(published)text+="\n\n"+label+" is already published. Finishing this run replaces its scores and resets its approvals.";
   if(!confirm(text))return;
   $("pingBtn").disabled=true;
   try{var r=await api("/api/admin/run",{method:"POST",body:{action:"start",month:month}});renderRun(r.run);loop();}
-  catch(e){$("runMsg").textContent=e.message;$("runMsg").className="msg";show("runView",true);show("runMsg",true);$("pingBtn").disabled=!state.oneClick;}
+  catch(e){$("runMsg").textContent=e.message;$("runMsg").className="msg";show("runView",true);show("runMsg",true);$("pingBtn").disabled=false;}
 });
 $("cancelBtn").addEventListener("click",async function(){
   if(!confirm("Cancel this run? Nothing is published for the month."))return;
@@ -1245,6 +1295,31 @@ $("addBtn").addEventListener("click",async function(){
   if(!confirm("Add "+name+" to the QA roster? They'll be scored from the next QA cycle."))return;
   if(await saveSettings({add:{name:name,team:$("addTeam").value,ownerId:$("addOwner").value.trim()}},"Added "+name+".")){$("addName").value="";$("addOwner").value="";}
 });
+
+/* ---------------- activity trail (folded; loads when opened) ---------------- */
+function shortWho(t){return String(t).replace(/@doola\.com\b/g,"");}
+var audit={shown:0,timer:null,seq:0};
+async function loadAudit(more){
+  var seq=++audit.seq,offset=more?audit.shown:0,r;
+  $("auMore").disabled=true;
+  try{r=await api("/api/admin/run?view=activity&limit=25&offset="+offset);}
+  catch(e){if(seq===audit.seq){showMsg("auMsg",e.message);$("auMore").disabled=false;}return;}
+  if(seq!==audit.seq)return;
+  showMsg("auMsg","");
+  var tb=document.querySelector("#auTbl tbody");if(!more)tb.textContent="";
+  r.items.forEach(function(x){
+    var tr=el("tr");tr.appendChild(el("td",{class:"num"},whenText(x.at)));tr.appendChild(el("td",{title:x.by},shortWho(x.by)));
+    tr.appendChild(el("td",{style:"font-weight:600"},x.action));tr.appendChild(el("td",null,shortWho(x.detail)));tb.appendChild(tr);
+  });
+  audit.shown=offset+r.items.length;
+  if(!r.total){var tr=el("tr");tr.appendChild(el("td",{colspan:"4"},"Nothing yet. Pings, reviews, approvals, reports, disputes and settings changes show here from now on."));tb.appendChild(tr);}
+  $("auMore").disabled=false;show("auMore",audit.shown<r.total);
+  $("auCount").textContent=r.total?"Showing "+audit.shown+" of "+r.total:"";
+}
+$("audit").addEventListener("toggle",function(){if($("audit").open)loadAudit(false);});
+$("auMore").addEventListener("click",function(){loadAudit(true);});
+// Called after each change made on this page, so an open trail stays current.
+function auditChanged(){if(!$("audit").open)return;clearTimeout(audit.timer);audit.timer=setTimeout(function(){loadAudit(false);},400);}
 
 init();
 </script>

@@ -2,7 +2,8 @@
 // Slack DM (no sign-in needed; the signed token says which report it is).
 // POST raises a dispute on one of that agent's tickets.
 import { readReportToken } from "../lib/reportlink.js";
-import { getCycle } from "../lib/cycles.js";
+import { getCycle, monthLabel } from "../lib/cycles.js";
+import { logActivity } from "../lib/activity.js";
 import { getSettings, findAgent } from "../lib/settings.js";
 import { agentDisputes, addDispute } from "../lib/disputes.js";
 import { getApprovals } from "../lib/approvals.js";
@@ -37,5 +38,6 @@ export const POST = route(async (request) => {
   const { t, ticketId, text } = await readJsonBody(request);
   const { month, agent } = who(t);
   const d = await addDispute({ month, agent, ticketId, text });
+  await logActivity(`${agent} (from their report)`, "Raised a dispute", `${monthLabel(month)}: ticket ${d.ticketId}`);
   return json({ dispute: { id: d.id, ticketId: d.ticketId, text: d.text, at: d.at, status: d.status } });
 });
